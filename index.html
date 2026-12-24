@@ -467,8 +467,8 @@ footer{
 </main>
 
 <footer>
- <span>PRODUCED BY ANSU SINGHATEH · GIS ANALYST | GIS / CARTOGRAPHY UNIT | GAMBIA BUREAU OF STATISTICS</span>
- <span>SILKYSINGZ GEOAI · GBoS GEOAI · RESEARCH AND EDUCATIONAL USE</span>
+ <span>PRODUCED BY ANSU SINGHATEH · GIS ANALYST | GIS-CARTOGRAPHY UNIT | GAMBIA BUREAU OF STATISTICS</span>
+ <span>SILKYSINGZ · GEOAI · RESEARCH AND EDUCATIONAL USE</span>
 </footer>
 
 <div id="toast"></div>
@@ -615,7 +615,7 @@ async function fetchGeo(url,label){
 /* ------------------- Map ------------------- */
 
 const map=L.map("map",{zoomControl:true,preferCanvas:true})
- .setView([13.45,-15.55],8);
+ .setView([13.45,-15.55],9);
 
 baseLayers.osm=L.tileLayer(
  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -637,7 +637,7 @@ baseLayers.terrain=L.tileLayer(
  {maxZoom:18,attribution:"Tiles © Esri"}
 );
 baseLayers.dark=L.tileLayer(
- "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+ "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",
  {maxZoom:19,attribution:"© CARTO"}
 );
 

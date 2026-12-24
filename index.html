@@ -1,0 +1,1347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c25">
+<title>SILKYSINGZ GEOAI | Gambia Bird Intelligence</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<style>
+:root{
+ --forest:#102c25;--forest2:#183d31;--leaf:#39744e;
+ --gold:#d9b56d;--cream:#f5f2e9;--paper:#fffefa;
+ --ink:#24332d;--muted:#78847d;--line:#e3e7df;
+ --red:#ce1126;--blue:#0c1c8c;--green:#3a7728;
+ --shadow:0 8px 25px rgba(20,45,33,.08)
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{height:76px;background:var(--forest);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:4px solid var(--gold);gap:15px}
+.brand{display:flex;align-items:center;gap:13px}
+.brandmark{width:43px;height:43px;border:1px solid #ffffff55;border-radius:12px;display:grid;place-items:center;font-size:23px;background:#ffffff10}
+.brand h1{font-size:16px;letter-spacing:1.5px;margin:0;font-weight:900}
+.brand p{margin:4px 0 0;font-size:10px;letter-spacing:2px;color:#d9cda9}
+.topright{display:flex;align-items:center;gap:12px}
+.status{font-size:11px;color:#d8e7d9;display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d5aa55;display:inline-block}
+.headerbtn{border:1px solid #ffffff55;color:white;background:#ffffff12;padding:9px 12px;border-radius:7px;font-size:11px}
+.flag{height:5px;display:grid;grid-template-rows:1fr 1fr 1fr;background:white}
+.flag span:nth-child(1){background:var(--red)}
+.flag span:nth-child(2){background:var(--blue);border-top:1px solid white;border-bottom:1px solid white}
+.flag span:nth-child(3){background:var(--green)}
+.app{height:calc(100vh - 85px);min-height:620px;display:grid;grid-template-columns:minmax(270px,1fr) minmax(350px,1fr) minmax(270px,1fr);gap:10px;padding:10px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0;min-height:0;overflow-y:auto;box-shadow:var(--shadow)}
+.panel::-webkit-scrollbar{width:6px}
+.panel::-webkit-scrollbar-thumb{background:#cbd5ca;border-radius:9px}
+.panelhead{position:sticky;top:0;z-index:500;background:var(--paper);padding:15px 16px 12px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:9px;color:var(--leaf);font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.panelhead h2{font-size:15px;margin:5px 0 0;color:var(--forest)}
+.section{padding:14px 15px;border-bottom:1px solid var(--line)}
+.section h3{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--forest);margin:0 0 11px}
+label{display:block;font-size:10px;font-weight:800;color:#53635a;margin:10px 0 5px}
+input,select{width:100%;border:1px solid #dce3d9;background:white;border-radius:7px;padding:9px 10px;font-size:12px;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--leaf);box-shadow:0 0 0 2px #39744e18}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{border:0;border-radius:7px;padding:10px 12px;font-size:11px;font-weight:800;background:var(--forest);color:white}
+.btn:hover{background:var(--leaf)}
+.btn.secondary{background:#edf2eb;color:var(--forest);border:1px solid #dce5d9}
+.btn.gold{background:var(--gold);color:#292b21}
+.btn.danger{background:#f8e8e8;color:#8d2630}
+.btn.full{width:100%;margin-top:9px}
+.btnrow{display:flex;flex-wrap:wrap;gap:7px}
+.small{font-size:10px;color:var(--muted);line-height:1.5}
+.checkline{display:flex;align-items:center;gap:7px;font-size:11px;margin:9px 0}
+.checkline input{width:auto}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:#f4f6f0;border:1px solid #e4e9df;border-radius:9px;padding:11px}
+.kpi b{font-size:21px;color:var(--forest);display:block}
+.kpi span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+#map{height:100%;min-height:420px;width:100%;background:#e7eee5}
+.mapcol{display:flex;flex-direction:column;overflow:hidden}
+.maphead{background:var(--forest2);color:white;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.maphead h2{font-size:13px;margin:0}
+.maphead p{font-size:9px;color:#cbd9ce;margin:4px 0 0}
+.maptools{display:flex;gap:5px;flex-wrap:wrap}
+.maptools select{width:auto;max-width:130px;font-size:10px;padding:7px}
+.mapfooter{background:#fff;padding:9px 12px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.mapbody{flex:1;min-height:0;position:relative}
+.maplegend{position:absolute;z-index:450;bottom:14px;left:12px;background:white;border-radius:8px;padding:9px 11px;box-shadow:var(--shadow);font-size:10px;line-height:1.8}
+.legenddot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.progress{height:6px;background:#e7ece5;border-radius:10px;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;background:var(--leaf);width:0;transition:width .2s}
+.log{font-size:10px;color:#65746b;line-height:1.7;max-height:110px;overflow:auto;background:#f5f7f2;padding:8px;border-radius:7px;white-space:pre-wrap}
+.speciesgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.speciescard{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:white;cursor:pointer;transition:.15s}
+.speciescard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.birdphoto{width:100%;height:125px;object-fit:cover;background:#e9eee7;display:block}
+.photo-placeholder{height:125px;background:linear-gradient(135deg,#e9eee7,#dce8dc);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#60766a;gap:5px}
+.photo-placeholder b{font-size:25px}
+.photo-placeholder span{font-size:9px}
+.speciescard .body{padding:8px}
+.speciescard strong{display:block;font-size:11px;color:var(--forest)}
+.speciescard em{font-size:10px;color:var(--muted)}
+.speciescard small{display:block;font-size:9px;margin-top:5px;color:var(--leaf)}
+.source-label{font-size:8px!important;color:#68766d!important;line-height:1.4}
+.detailimg{width:100%;height:210px;object-fit:cover;border-radius:9px;background:#edf1e9}
+.detailbox{background:#f5f7f2;padding:11px;border-radius:9px;font-size:11px;line-height:1.6}
+.chartbox{height:190px;position:relative}
+.destination{border:1px solid var(--line);padding:10px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.destination strong{font-size:11px;display:block}
+.destination small{font-size:9px;color:var(--muted)}
+.recordtable{width:100%;border-collapse:collapse;font-size:10px}
+.recordtable th,.recordtable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.recordtable th{color:var(--muted);font-size:9px;text-transform:uppercase}
+footer{background:var(--forest);color:#e3e9e2;padding:12px 20px;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17392d;color:white;padding:11px 16px;border-radius:8px;box-shadow:var(--shadow);font-size:11px;z-index:2000;display:none}
+.modal{position:fixed;inset:0;background:#081b15b8;z-index:1500;display:none;align-items:center;justify-content:center;padding:20px}
+.modalcontent{background:white;max-width:680px;width:100%;max-height:90vh;overflow:auto;border-radius:13px;padding:20px}
+.modalhead{display:flex;justify-content:space-between;align-items:center}
+.modalhead h2{font-size:16px;color:var(--forest)}
+#imageStatus{padding:8px;background:#f5f7f2;border-radius:7px;font-size:10px;color:#5b6c61;line-height:1.5}
+@media(max-width:1050px){
+ .app{height:auto;min-height:0;grid-template-columns:1fr 1fr}
+ .mapcol{grid-column:1/-1;grid-row:1;height:65vh;min-height:450px}
+ .panel{min-height:550px}
+}
+@media(max-width:650px){
+ .topbar{height:auto;min-height:72px;padding:12px}
+ .brand h1{font-size:12px}
+ .topright .status{display:none}
+ .app{display:flex;flex-direction:column;height:auto}
+ .mapcol{height:60vh;min-height:400px}
+ .panel{max-height:none;overflow:visible}
+ footer{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="brand">
+  <div class="brandmark">🦜</div>
+  <div>
+   <h1>SILKYSINGZ GEOAI</h1>
+   <p>THE GAMBIA · BIRD BIODIVERSITY INTELLIGENCE</p>
+  </div>
+ </div>
+ <div class="topright">
+  <div class="status"><span class="dot" id="statusDot"></span><span id="connectionStatus">Awaiting data connection</span></div>
+  <button class="headerbtn" onclick="openAbout()">PLATFORM INFO</button>
+ </div>
+</header>
+<div class="flag"><span></span><span></span><span></span></div>
+
+<main class="app">
+
+<!-- LEFT PANEL -->
+<aside class="panel">
+ <div class="panelhead">
+  <div class="eyebrow">01 / Data acquisition & controls</div>
+  <h2>Bird Biodiversity Explorer</h2>
+ </div>
+
+ <section class="section">
+  <h3>Live occurrence database</h3>
+  <div class="small">Retrieve georeferenced bird observations published to GBIF.</div>
+  <label>Maximum records to retrieve</label>
+  <select id="recordLimit">
+   <option value="100">100 records</option>
+   <option value="300" selected>300 records</option>
+   <option value="600">600 records</option>
+   <option value="1000">1,000 records</option>
+   <option value="2000">2,000 records</option>
+  </select>
+  <div class="grid2">
+   <div><label>Start date</label><input id="dateFrom" type="date" value="2000-01-01"></div>
+   <div><label>End date</label><input id="dateTo" type="date"></div>
+  </div>
+  <label>Species / scientific name</label>
+  <input id="speciesQuery" placeholder="e.g. Ploceus cucullatus">
+  <label>Locality contains</label>
+  <input id="localityQuery" placeholder="e.g. Abuko, Tanji, Kotu">
+  <button class="btn full" id="fetchBtn" onclick="fetchBirdRecords()">⬇ FETCH LIVE BIRD RECORDS</button>
+  <div class="progress"><span id="fetchProgress"></span></div>
+  <p class="small" id="fetchMessage">No live data loaded yet.</p>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="loadNextPage()">LOAD NEXT PAGE</button>
+   <button class="btn secondary" onclick="clearRecords()">CLEAR DATA</button>
+  </div>
+ </section>
+
+ <section class="section">
+  <h3>Spatial and temporal filters</h3>
+  <label>Locality filter</label>
+  <select id="areaFilter" onchange="applyFilters()">
+   <option value="">All available locations</option>
+   <option value="Abuko">Abuko</option>
+   <option value="Tanji">Tanji</option>
+   <option value="Kotu">Kotu</option>
+   <option value="Lamin">Lamin</option>
+   <option value="Tendaba">Tendaba</option>
+   <option value="Bao Bolong">Bao Bolong</option>
+   <option value="Banjul">Banjul</option>
+   <option value="Brikama">Brikama</option>
+  </select>
+  <label>Record quality</label>
+  <select id="qualityFilter" onchange="applyFilters()">
+   <option value="all">All records</option>
+   <option value="identified">Identified to species</option>
+   <option value="dated">With observation date</option>
+   <option value="media">Records with media</option>
+  </select>
+  <label>Map display</label>
+  <select id="mapDisplay" onchange="setMapDisplay()">
+   <option value="points">Occurrence points</option>
+   <option value="heat">Density-style display</option>
+   <option value="both">Points + destinations</option>
+  </select>
+  <div class="checkline"><input type="checkbox" id="clusterToggle" checked onchange="applyFilters()"> Cluster dense occurrence points</div>
+  <div class="checkline"><input type="checkbox" id="destToggle" checked onchange="toggleDestinations()"> Show birdwatching destinations</div>
+ </section>
+
+ <section class="section">
+  <h3>Bird photo and species explorer</h3>
+  <label>Search species guide</label>
+  <input id="guideSearch" placeholder="Common or scientific name" oninput="renderSpeciesGuide()">
+  <label>Sort species by</label>
+  <select id="speciesSort" onchange="renderSpeciesGuide()">
+   <option value="records">Most records</option>
+   <option value="az">Scientific name A–Z</option>
+  </select>
+  <button class="btn secondary full" onclick="loadFeaturedSpecies()">LOAD FEATURED BIRD GUIDE</button>
+  <button class="btn secondary full" onclick="retryAllImages()">RETRY MISSING PHOTOS</button>
+  <div id="imageStatus" style="margin-top:10px">Photos are searched from iNaturalist, GBIF, Wikimedia Commons and Wikipedia.</div>
+  <p class="small">Photographs are supplementary identification aids. Verify species identification using reliable field guides.</p>
+ </section>
+
+ <section class="section">
+  <h3>Data management</h3>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="exportCSV()">EXPORT CSV</button>
+   <button class="btn secondary" onclick="exportGeoJSON()">EXPORT GEOJSON</button>
+   <button class="btn secondary" onclick="exportChecklist()">CHECKLIST CSV</button>
+  </div>
+  <label>Import occurrence CSV</label>
+  <input type="file" id="csvUpload" accept=".csv" onchange="importCSV(event)">
+  <label>Import GeoJSON</label>
+  <input type="file" id="geoUpload" accept=".json,.geojson" onchange="importGeoJSON(event)">
+ </section>
+
+ <section class="section">
+  <h3>Acquisition log</h3>
+  <div class="log" id="log">Platform initialised. Waiting for data request.</div>
+ </section>
+</aside>
+
+<!-- CENTRE MAP -->
+<section class="panel mapcol">
+ <div class="maphead">
+  <div>
+   <h2>THE GAMBIA | GEOSPATIAL BIRD INTELLIGENCE</h2>
+   <p>Occurrence distribution · Ecotourism destinations · Spatial exploration</p>
+  </div>
+  <div class="maptools">
+   <select id="basemap" onchange="changeBasemap()">
+    <option value="osm">OpenStreetMap</option>
+    <option value="satellite">Satellite</option>
+    <option value="terrain">Terrain</option>
+    <option value="dark">Dark</option>
+   </select>
+   <button class="headerbtn" onclick="resetMap()">RESET</button>
+  </div>
+ </div>
+ <div class="mapbody">
+  <div id="map"></div>
+  <div class="maplegend">
+   <div><span class="legenddot" style="background:#ce1126"></span>Bird occurrence</div>
+   <div><span class="legenddot" style="background:#d9b56d"></span>Birdwatching destination</div>
+   <div><span class="legenddot" style="background:#39744e"></span>Selected record</div>
+  </div>
+ </div>
+ <div class="mapfooter">
+  <span id="mapCount">0 mapped records</span>
+  <span>The Gambia · WGS 84</span>
+ </div>
+</section>
+
+<!-- RIGHT ANALYTICS -->
+<aside class="panel">
+ <div class="panelhead">
+  <div class="eyebrow">02 / Biodiversity intelligence</div>
+  <h2>Analytics & Species Knowledge</h2>
+ </div>
+
+ <section class="section">
+  <h3>Live dataset indicators</h3>
+  <div class="kpis">
+   <div class="kpi"><b id="kpiRecords">0</b><span>Occurrence records</span></div>
+   <div class="kpi"><b id="kpiSpecies">0</b><span>Species represented</span></div>
+   <div class="kpi"><b id="kpiLocations">0</b><span>Locality labels</span></div>
+   <div class="kpi"><b id="kpiDated">0%</b><span>Records with dates</span></div>
+  </div>
+  <p class="small" id="datasetMeta">Indicators update after data retrieval.</p>
+ </section>
+
+ <section class="section">
+  <h3>Species composition</h3>
+  <div class="chartbox"><canvas id="speciesChart"></canvas></div>
+ </section>
+
+ <section class="section">
+  <h3>Observation timeline</h3>
+  <div class="chartbox"><canvas id="timelineChart"></canvas></div>
+ </section>
+
+ <section class="section">
+  <h3>Species photo gallery</h3>
+  <div id="speciesGuide" class="speciesgrid">
+   <div class="small">Fetch records or load the featured bird guide.</div>
+  </div>
+ </section>
+
+ <section class="section">
+  <h3>Selected species profile</h3>
+  <div id="speciesDetail" class="detailbox">Select a species card to view its photograph, description and available occurrence records.</div>
+ </section>
+
+ <section class="section">
+  <h3>Birdwatching destinations</h3>
+  <div id="destinations"></div>
+ </section>
+
+ <section class="section">
+  <h3>Personal field checklist</h3>
+  <div class="small">Personal browser-based field notes. These are not automatically published sightings.</div>
+  <label>Species name</label>
+  <input id="checkSpecies" placeholder="Scientific or common name">
+  <label>Observation location</label>
+  <input id="checkLocation" placeholder="Where did you observe it?">
+  <label>Observation date</label>
+  <input id="checkDate" type="date">
+  <button class="btn full" onclick="addChecklist()">+ ADD TO MY CHECKLIST</button>
+  <div id="checklistView" class="small" style="margin-top:10px">No checklist entries yet.</div>
+ </section>
+</aside>
+</main>
+
+<footer>
+ <span>PRODUCED BY ANSU SINGHATEH · GIS ANALYST | GIS / CARTOGRAPHY UNIT | GAMBIA BUREAU OF STATISTICS</span>
+ <span>SILKYSINGZ GEOAI · GBoS GEOAI · RESEARCH AND EDUCATIONAL USE</span>
+</footer>
+
+<div id="toast"></div>
+<div class="modal" id="aboutModal" onclick="if(event.target===this)this.style.display='none'">
+ <div class="modalcontent">
+  <div class="modalhead"><h2>About the platform</h2><button class="btn secondary" onclick="closeAbout()">CLOSE</button></div>
+  <p><b>SILKYSINGZ GEOAI | The Gambia Bird Biodiversity Intelligence Platform</b></p>
+  <p class="small">An open-source geospatial exploration interface for bird occurrence records, species discovery, biodiversity education and ecotourism planning.</p>
+  <h3>Data and image sources</h3>
+  <ul class="small">
+   <li>GBIF: georeferenced bird occurrences and associated media.</li>
+   <li>iNaturalist: taxonomic data and species photographs.</li>
+   <li>Wikimedia Commons: image discovery and source attribution.</li>
+   <li>Wikipedia: supplementary species descriptions and thumbnails.</li>
+   <li>OpenStreetMap, Esri and CARTO: basemap services.</li>
+  </ul>
+  <h3>Scientific interpretation</h3>
+  <p class="small">GBIF records are submitted observations and digitised records. They do not represent a complete national bird census, current abundance, population density or confirmed absence. Sampling effort, data availability, coordinate uncertainty and taxonomic differences influence the distribution shown.</p>
+  <p class="small">Destination markers are indicative reference locations, not official reserve boundaries or verified visitor entrances.</p>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   SILKYSINGZ GEOAI
+   THE GAMBIA | BIRD BIODIVERSITY INTELLIGENCE
+   IMAGE ENGINE:
+   1. GBIF occurrence media
+   2. iNaturalist taxon photographs
+   3. Wikimedia Commons
+   4. Wikipedia thumbnails
+   ========================================================= */
+
+const GBIF_API="https://api.gbif.org/v1/occurrence/search";
+const GBIF_BIRD_KEY=212;
+const GBIF_URL="https://www.gbif.org/occurrence/";
+const INAT_API="https://api.inaturalist.org/v1";
+const COMMONS_API="https://commons.wikimedia.org/w/api.php";
+const WIKI_API="https://en.wikipedia.org/api/rest_v1/page/summary/";
+
+let allRecords=[];
+let filteredRecords=[];
+let nextOffset=0;
+let isFetching=false;
+let speciesChart=null;
+let timelineChart=null;
+let occurrenceLayer=null;
+let destinationLayer=null;
+let heatLayer=null;
+let currentBasemap=null;
+let baseLayers={};
+let destinationMarkers=[];
+let checklist=[];
+let imageCache={};
+let imageJobs={};
+let speciesData={};
+
+const GAMBIABOUNDS=[[13.0,-16.9],[13.9,-13.7]];
+
+const destinations=[
+ {name:"Abuko Nature Reserve",type:"Forest reserve",lat:13.405,lon:-16.652,description:"A woodland and wetland reserve near the coastal urban corridor. Check visitor access before travelling."},
+ {name:"Tanji Bird Reserve",type:"Coastal and wetland habitat",lat:13.366,lon:-16.790,description:"A coastal landscape associated with mangroves, lagoons, mudflats and birdwatching."},
+ {name:"Kotu Creek",type:"Estuary and creek",lat:13.452,lon:-16.706,description:"A coastal creek landscape with wetland habitats and bird observation opportunities."},
+ {name:"Lamin Lodge area",type:"Mangrove and estuary",lat:13.407,lon:-16.690,description:"A mangrove and estuarine landscape commonly visited by nature travellers."},
+ {name:"Bao Bolong Wetland Reserve",type:"Wetland reserve",lat:13.50,lon:-15.90,description:"A major wetland landscape. This marker is indicative, not an official boundary or entrance."},
+ {name:"Tendaba / Kiang West area",type:"River and protected landscape",lat:13.433,lon:-15.80,description:"A riverine and protected-area landscape. Confirm access and visitor arrangements locally."}
+];
+
+const featuredBirds=[
+ {scientific:"Ploceus cucullatus",common:"Village Weaver"},
+ {scientific:"Haliaeetus vocifer",common:"African Fish Eagle"},
+ {scientific:"Tockus nasutus",common:"African Grey Hornbill"},
+ {scientific:"Merops pusillus",common:"Little Bee-eater"},
+ {scientific:"Coracias abyssinicus",common:"Abyssinian Roller"},
+ {scientific:"Ardea cinerea",common:"Grey Heron"},
+ {scientific:"Egretta garzetta",common:"Little Egret"},
+ {scientific:"Milvus aegyptius",common:"Yellow-billed Kite"},
+ {scientific:"Numida meleagris",common:"Helmeted Guineafowl"},
+ {scientific:"Ceryle rudis",common:"Pied Kingfisher"},
+ {scientific:"Bucorvus abyssinicus",common:"Abyssinian Ground Hornbill"},
+ {scientific:"Tringa nebularia",common:"Common Greenshank"},
+ {scientific:"Alcedo cristata",common:"Malachite Kingfisher"},
+ {scientific:"Psittacus timneh",common:"Timneh Parrot"},
+ {scientific:"Tockus erythrorhynchus",common:"Red-billed Hornbill"},
+ {scientific:"Vanellus spinosus",common:"Spur-winged Lapwing"},
+ {scientific:"Threskiornis aethiopicus",common:"African Sacred Ibis"},
+ {scientific:"Pelecanus onocrotalus",common:"Great White Pelican"}
+];
+
+const $=id=>document.getElementById(id);
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function numberFormat(n){return Number(n||0).toLocaleString();}
+function log(message){
+ const box=$("log");
+ box.textContent+="\n["+new Date().toLocaleTimeString()+"] "+message;
+ box.scrollTop=box.scrollHeight;
+}
+function toast(message){
+ const t=$("toast");
+ t.textContent=message;t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",3500);
+}
+function setStatus(message,ok=false){
+ $("connectionStatus").textContent=message;
+ $("statusDot").style.background=ok?"#65c98b":"#d5aa55";
+}
+function validGambiaPoint(lon,lat){
+ return Number.isFinite(lon)&&Number.isFinite(lat)&&lon>=-16.9&&lon<=-13.7&&lat>=13.0&&lat<=13.9;
+}
+
+/* =========================================================
+   ROBUST IMAGE ENGINE
+   ========================================================= */
+
+function normaliseName(name){
+ return String(name||"").trim().replace(/\s+/g," ");
+}
+
+function placeholderHTML(name,message="Searching image sources"){
+ return `<div class="photo-placeholder"><b>🦜</b><span>${escapeHTML(message)}</span><span>${escapeHTML(name)}</span></div>`;
+}
+
+function setImageStatus(message){
+ $("imageStatus").textContent=message;
+}
+
+function isUsableImageURL(url){
+ if(!url)return false;
+ return /^https?:\/\//i.test(url);
+}
+
+/* SOURCE 1: GBIF MEDIA FROM OCCURRENCE RECORDS */
+function getGBIFSpeciesImage(name){
+ const match=allRecords.find(r=>
+  r.scientificName.toLowerCase()===name.toLowerCase()&&
+  Array.isArray(r.media)&&r.media.some(m=>m.identifier)
+ );
+ if(!match)return null;
+
+ const media=match.media.find(m=>
+  m.identifier&&
+  (!m.type||String(m.type).toLowerCase().includes("still"))
+ );
+ if(!media)return null;
+
+ return {
+  url:media.identifier,
+  source:"GBIF occurrence media",
+  sourceURL:GBIF_URL+encodeURIComponent(match.key),
+  license:media.license||"See original GBIF record",
+  creator:media.creator||"",
+  rightsHolder:media.rightsHolder||""
+ };
+}
+
+/* SOURCE 2: iNATURALIST TAXON PHOTOGRAPH */
+async function getINaturalistImage(name){
+ const url=INAT_API+"/taxa?q="+encodeURIComponent(name)+"&per_page=10";
+ const response=await fetch(url,{headers:{"Accept":"application/json"}});
+ if(!response.ok)throw new Error("iNaturalist HTTP "+response.status);
+
+ const data=await response.json();
+ const results=data.results||[];
+ if(!results.length)return null;
+
+ const exact=results.find(t=>
+  String(t.name||"").toLowerCase()===name.toLowerCase()
+ );
+ const taxon=exact||results.find(t=>t.default_photo)||results[0];
+ const photo=taxon.default_photo;
+
+ if(!photo)return null;
+
+ const imageURL=photo.medium_url||photo.url||photo.square_url;
+ if(!isUsableImageURL(imageURL))return null;
+
+ return {
+  url:imageURL,
+  source:"iNaturalist",
+  sourceURL:taxon.url||("https://www.inaturalist.org/taxa/"+taxon.id),
+  license:photo.license_code||"Check iNaturalist image licence",
+  creator:photo.attribution||"",
+  rightsHolder:""
+ };
+}
+
+/* SOURCE 3: WIKIMEDIA COMMONS */
+async function getCommonsImage(name){
+ const searchTerms=[
+  name+" bird",
+  name
+ ];
+
+ for(const term of searchTerms){
+  try{
+   const params=new URLSearchParams({
+    action:"query",
+    format:"json",
+    formatversion:"2",
+    origin:"*",
+    generator:"search",
+    gsrsearch:term+" filetype:bitmap",
+    gsrnamespace:"6",
+    gsrlimit:"10",
+    prop:"imageinfo",
+    iiprop:"url|extmetadata",
+    iiurlwidth:"700"
+   });
+
+   const response=await fetch(COMMONS_API+"?"+params.toString());
+   if(!response.ok)continue;
+
+   const data=await response.json();
+   const pages=data.query?.pages||[];
+
+   for(const page of pages){
+    const info=page.imageinfo?.[0];
+    if(!info)continue;
+
+    const url=info.thumburl||info.url;
+    if(!isUsableImageURL(url))continue;
+
+    const meta=info.extmetadata||{};
+    const license=meta.LicenseShortName?.value||"Check original file licence";
+    const creator=meta.Artist?.value||"";
+    const descriptionURL=info.descriptionurl||"";
+
+    return {
+     url,
+     source:"Wikimedia Commons",
+     sourceURL:descriptionURL,
+     license:stripHTML(license),
+     creator:stripHTML(creator),
+     rightsHolder:""
+    };
+   }
+  }catch(error){
+   console.warn("Commons image search failed",error);
+  }
+ }
+ return null;
+}
+
+/* SOURCE 4: WIKIPEDIA PAGE THUMBNAIL */
+async function getWikipediaImage(name){
+ try{
+  const title=encodeURIComponent(name.replace(/ /g,"_"));
+  const response=await fetch(WIKI_API+title);
+  if(!response.ok)return null;
+  const data=await response.json();
+
+  const image=data.thumbnail?.source||data.originalimage?.source;
+  if(!isUsableImageURL(image))return null;
+
+  return {
+   url:image,
+   source:"Wikipedia",
+   sourceURL:data.content_urls?.desktop?.page||"",
+   license:"Check original image licence",
+   creator:"",
+   rightsHolder:""
+  };
+ }catch(error){
+  console.warn("Wikipedia image search failed",error);
+  return null;
+ }
+}
+
+function stripHTML(value){
+ const el=document.createElement("div");
+ el.innerHTML=String(value||"");
+ return el.textContent||el.innerText||"";
+}
+
+/* Verify image actually loads before accepting it */
+function verifyImage(url){
+ return new Promise(resolve=>{
+  const img=new Image();
+  img.onload=()=>resolve(true);
+  img.onerror=()=>resolve(false);
+  img.referrerPolicy="no-referrer";
+  img.src=url;
+  setTimeout(()=>resolve(false),10000);
+ });
+}
+
+/* Main image resolver */
+async function resolveBirdImage(name,force=false){
+ name=normaliseName(name);
+ if(!name)return null;
+
+ if(!force&&imageCache[name]?.url)return imageCache[name];
+ if(imageJobs[name])return imageJobs[name];
+
+ imageJobs[name]=(async()=>{
+  const sources=[
+   ()=>Promise.resolve(getGBIFSpeciesImage(name)),
+   ()=>getINaturalistImage(name),
+   ()=>getCommonsImage(name),
+   ()=>getWikipediaImage(name)
+  ];
+
+  for(let i=0;i<sources.length;i++){
+   try{
+    const result=await sources[i]();
+    if(!result||!isUsableImageURL(result.url))continue;
+
+    const loaded=await verifyImage(result.url);
+    if(!loaded)continue;
+
+    imageCache[name]=result;
+    return result;
+   }catch(error){
+    console.warn("Bird image source "+(i+1)+" failed:",error);
+   }
+  }
+
+  imageCache[name]=null;
+  return null;
+ })();
+
+ const result=await imageJobs[name];
+ delete imageJobs[name];
+ return result;
+}
+
+async function loadCardImage(name,index){
+ const holder=$("birdphoto-"+index);
+ if(!holder)return;
+
+ holder.innerHTML=placeholderHTML(name,"Searching bird photo sources...");
+
+ const image=await resolveBirdImage(name);
+ const current=$("birdphoto-"+index);
+ if(!current)return;
+
+ if(image){
+  current.innerHTML=`
+   <img class="birdphoto" loading="lazy"
+    src="${escapeHTML(image.url)}"
+    alt="${escapeHTML(name)}"
+    referrerpolicy="no-referrer"
+    onerror="this.parentElement.innerHTML='<div class=&quot;photo-placeholder&quot;><b>🦜</b><span>Image unavailable</span></div>'">
+  `;
+  current.title="Image source: "+image.source;
+ }else{
+  current.innerHTML=placeholderHTML(name,"No accessible photo found");
+ }
+}
+
+async function retryAllImages(){
+ const names=Object.keys(imageCache);
+ names.forEach(n=>delete imageCache[n]);
+ const cards=document.querySelectorAll("[data-bird-name]");
+ for(const card of cards){
+  const name=card.dataset.birdName;
+  const index=card.dataset.index;
+  loadCardImage(name,index);
+ }
+ setImageStatus("Retrying image sources for visible species...");
+ toast("Retrying bird image searches.");
+}
+
+/* =========================================================
+   MAP
+   ========================================================= */
+
+const map=L.map("map",{zoomControl:true,preferCanvas:true}).setView([13.45,-15.55],8);
+
+baseLayers.osm=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+ maxZoom:19,attribution:"© OpenStreetMap contributors"
+});
+baseLayers.satellite=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+ maxZoom:19,attribution:"Tiles © Esri"
+});
+baseLayers.terrain=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{
+ maxZoom:18,attribution:"Tiles © Esri"
+});
+baseLayers.dark=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
+ maxZoom:19,attribution:"© CARTO"
+});
+baseLayers.osm.addTo(map);
+currentBasemap=baseLayers.osm;
+
+occurrenceLayer=L.markerClusterGroup({showCoverageOnHover:false,chunkedLoading:true});
+destinationLayer=L.layerGroup().addTo(map);
+heatLayer=L.layerGroup();
+
+function changeBasemap(){
+ if(currentBasemap)map.removeLayer(currentBasemap);
+ currentBasemap=baseLayers[$("basemap").value]||baseLayers.osm;
+ currentBasemap.addTo(map);
+ currentBasemap.bringToBack();
+}
+function resetMap(){map.fitBounds(GAMBIABOUNDS);}
+
+function addDestinationMarkers(){
+ destinationLayer.clearLayers();
+ destinationMarkers=[];
+ destinations.forEach((d,i)=>{
+  const marker=L.circleMarker([d.lat,d.lon],{
+   radius:8,fillColor:"#d9b56d",color:"#6f5528",weight:2,opacity:1,fillOpacity:.95
+  }).bindPopup(`
+   <b>${escapeHTML(d.name)}</b><br>
+   <small>${escapeHTML(d.type)}</small><br>
+   ${escapeHTML(d.description)}
+   <br><br><button onclick="focusDestination(${i})">Explore destination</button>
+  `);
+  marker.addTo(destinationLayer);
+  destinationMarkers.push(marker);
+ });
+}
+function focusDestination(index){
+ const d=destinations[index];
+ if(!d)return;
+ map.setView([d.lat,d.lon],12);
+ destinationMarkers[index]?.openPopup();
+}
+function toggleDestinations(){
+ if($("destToggle").checked){
+  if(!map.hasLayer(destinationLayer))destinationLayer.addTo(map);
+ }else map.removeLayer(destinationLayer);
+}
+function setMapDisplay(){
+ const mode=$("mapDisplay").value;
+ if(mode==="heat"){
+  if(map.hasLayer(occurrenceLayer))map.removeLayer(occurrenceLayer);
+  if(!map.hasLayer(heatLayer))heatLayer.addTo(map);
+ }else{
+  if(map.hasLayer(heatLayer))map.removeLayer(heatLayer);
+  if(!map.hasLayer(occurrenceLayer))occurrenceLayer.addTo(map);
+ }
+ renderMap();
+}
+function renderMap(){
+ occurrenceLayer.clearLayers();
+ heatLayer.clearLayers();
+ const useCluster=$("clusterToggle").checked;
+ const mode=$("mapDisplay").value;
+
+ filteredRecords.forEach(r=>{
+  if(!validGambiaPoint(r.longitude,r.latitude))return;
+  const popup=`
+   <div style="min-width:180px">
+    <b>${escapeHTML(r.scientificName)}</b><br>
+    ${escapeHTML(r.commonName)}<br>
+    <small>${escapeHTML(r.locality||"Locality not supplied")}</small><br>
+    <small>${escapeHTML(r.eventDate||"Date not supplied")}</small><br>
+    <a href="${GBIF_URL}${encodeURIComponent(r.key)}" target="_blank" rel="noopener">Open GBIF record</a>
+   </div>`;
+
+  const marker=L.circleMarker([r.latitude,r.longitude],{
+   radius:mode==="heat"?8:5,
+   fillColor:"#ce1126",
+   color:"#fff",
+   weight:1,
+   fillOpacity:mode==="heat"?.30:.85
+  }).bindPopup(popup);
+
+  if(mode==="heat")marker.addTo(heatLayer);
+  else if(useCluster)occurrenceLayer.addLayer(marker);
+  else marker.addTo(map);
+ });
+
+ if(mode!=="heat"&&useCluster){
+  if(!map.hasLayer(occurrenceLayer))occurrenceLayer.addTo(map);
+ }else if(map.hasLayer(occurrenceLayer))map.removeLayer(occurrenceLayer);
+
+ if($("destToggle").checked&&!map.hasLayer(destinationLayer))destinationLayer.addTo(map);
+ if(!$("destToggle").checked&&map.hasLayer(destinationLayer))map.removeLayer(destinationLayer);
+
+ $("mapCount").textContent=numberFormat(filteredRecords.filter(r=>validGambiaPoint(r.longitude,r.latitude)).length)+" mapped records";
+}
+
+/* =========================================================
+   GBIF
+   ========================================================= */
+
+function normalizeGBIF(o){
+ const lon=Number(o.decimalLongitude);
+ const lat=Number(o.decimalLatitude);
+ if(!validGambiaPoint(lon,lat))return null;
+
+ return {
+  key:o.key,
+  scientificName:o.scientificName||o.species||"Unidentified bird",
+  commonName:o.vernacularName||"",
+  longitude:lon,latitude:lat,
+  eventDate:o.eventDate||"",
+  year:o.year||"",
+  locality:o.locality||o.verbatimLocality||"",
+  stateProvince:o.stateProvince||"",
+  basisOfRecord:o.basisOfRecord||"",
+  institutionCode:o.institutionCode||"",
+  datasetKey:o.datasetKey||"",
+  datasetName:o.datasetName||"",
+  recordedBy:o.recordedBy||"",
+  individualCount:o.individualCount||null,
+  media:o.media||[],
+  countryCode:o.countryCode||"GM"
+ };
+}
+
+function makeGBIFUrl(offset,limit){
+ const p=new URLSearchParams();
+ p.set("country","GM");
+ p.set("taxonKey",GBIF_BIRD_KEY);
+ p.set("hasCoordinate","true");
+ p.set("limit",String(limit));
+ p.set("offset",String(offset));
+ p.set("orderBy","eventDate");
+ p.set("order","DESC");
+
+ const from=$("dateFrom").value;
+ const to=$("dateTo").value;
+ if(from||to)p.set("eventDate",(from||"0001-01-01")+","+(to||"9999-12-31"));
+
+ const species=$("speciesQuery").value.trim();
+ if(species)p.set("scientificName",species);
+
+ const locality=$("localityQuery").value.trim();
+ if(locality)p.set("locality",locality);
+
+ return GBIF_API+"?"+p.toString();
+}
+
+async function fetchBirdRecords(){
+ if(isFetching)return;
+ isFetching=true;
+ $("fetchBtn").disabled=true;
+ $("fetchBtn").textContent="FETCHING...";
+ setStatus("Connecting to GBIF");
+ log("Starting GBIF occurrence query.");
+
+ allRecords=[];
+ nextOffset=0;
+ $("fetchProgress").style.width="0%";
+ await fetchPage(0,Math.min(Number($("recordLimit").value),300));
+ $("fetchBtn").disabled=false;
+ $("fetchBtn").textContent="⬇ FETCH LIVE BIRD RECORDS";
+ isFetching=false;
+}
+
+async function fetchPage(offset,limit){
+ try{
+  const response=await fetch(makeGBIFUrl(offset,limit));
+  if(!response.ok)throw new Error("GBIF HTTP "+response.status);
+  const data=await response.json();
+
+  const results=(data.results||[]).map(normalizeGBIF).filter(Boolean);
+  const seen=new Set(allRecords.map(r=>String(r.key)));
+  results.forEach(r=>{if(!seen.has(String(r.key)))allRecords.push(r);});
+
+  nextOffset=offset+(data.results||[]).length;
+  const total=Number(data.count||0);
+  $("fetchProgress").style.width=(total?Math.min(100,nextOffset/total*100):100)+"%";
+  $("fetchMessage").textContent="Loaded "+numberFormat(allRecords.length)+" valid records. GBIF matching total: "+numberFormat(total)+".";
+  log("Received "+results.length+" valid coordinate records.");
+  applyFilters();
+  setStatus("GBIF data loaded",true);
+  toast("Loaded "+numberFormat(results.length)+" records.");
+
+ }catch(error){
+  console.error(error);
+  log("GBIF ERROR: "+error.message);
+  setStatus("Data request failed");
+  toast("Could not retrieve GBIF records. Check your internet connection.");
+ }
+}
+
+async function loadNextPage(){
+ if(isFetching)return;
+ if(!allRecords.length){toast("Fetch the first page first.");return;}
+ isFetching=true;
+ const limit=Math.min(Number($("recordLimit").value),300);
+ await fetchPage(nextOffset,limit);
+ isFetching=false;
+}
+function clearRecords(){
+ allRecords=[];
+ filteredRecords=[];
+ nextOffset=0;
+ $("fetchProgress").style.width="0%";
+ $("fetchMessage").textContent="Dataset cleared.";
+ applyFilters();
+ log("Working dataset cleared.");
+}
+
+/* =========================================================
+   FILTERS AND ANALYTICS
+   ========================================================= */
+
+function getSpeciesCounts(records){
+ const counts={};
+ records.forEach(r=>{
+  const n=r.scientificName||"Unidentified bird";
+  counts[n]=(counts[n]||0)+1;
+ });
+ return counts;
+}
+function applyFilters(){
+ const area=$("areaFilter").value.toLowerCase();
+ const quality=$("qualityFilter").value;
+ const species=$("speciesQuery").value.trim().toLowerCase();
+ const locality=$("localityQuery").value.trim().toLowerCase();
+
+ filteredRecords=allRecords.filter(r=>{
+  if(area&&!((r.locality+" "+r.stateProvince).toLowerCase().includes(area)))return false;
+  if(species&&!r.scientificName.toLowerCase().includes(species))return false;
+  if(locality&&!r.locality.toLowerCase().includes(locality))return false;
+  if(quality==="identified"&&(!r.scientificName||r.scientificName==="Unidentified bird"))return false;
+  if(quality==="dated"&&!r.eventDate)return false;
+  if(quality==="media"&&(!r.media||!r.media.length))return false;
+  return true;
+ });
+ renderMap();
+ updateDashboard();
+ renderSpeciesGuide();
+}
+function updateDashboard(){
+ const records=filteredRecords;
+ const species=getSpeciesCounts(records);
+ const locations=new Set(records.map(r=>r.locality).filter(Boolean));
+ const dated=records.filter(r=>r.eventDate).length;
+ $("kpiRecords").textContent=numberFormat(records.length);
+ $("kpiSpecies").textContent=numberFormat(Object.keys(species).filter(s=>s!=="Unidentified bird").length);
+ $("kpiLocations").textContent=numberFormat(locations.size);
+ $("kpiDated").textContent=records.length?Math.round(dated/records.length*100)+"%":"0%";
+ $("datasetMeta").textContent="Current filtered view · "+numberFormat(allRecords.length)+" records in working dataset.";
+ renderCharts();
+}
+function shortName(n){
+ const p=String(n).split(" ");
+ return p.length>1?p[0]+" "+p[1]:n;
+}
+function renderCharts(){
+ const counts=getSpeciesCounts(filteredRecords);
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+
+ if(speciesChart)speciesChart.destroy();
+ speciesChart=new Chart($("speciesChart"),{
+  type:"bar",
+  data:{labels:top.map(x=>shortName(x[0])),datasets:[{label:"Records",data:top.map(x=>x[1]),backgroundColor:"#39744e",borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{ticks:{font:{size:9}}}}}
+ });
+
+ const years={};
+ filteredRecords.forEach(r=>{
+  const y=String(r.year||r.eventDate.slice(0,4)||"");
+  if(/^\d{4}$/.test(y))years[y]=(years[y]||0)+1;
+ });
+ const keys=Object.keys(years).sort();
+
+ if(timelineChart)timelineChart.destroy();
+ timelineChart=new Chart($("timelineChart"),{
+  type:"line",
+  data:{labels:keys,datasets:[{label:"Records",data:keys.map(y=>years[y]),borderColor:"#ce1126",backgroundColor:"#ce112622",fill:true,tension:.25,pointRadius:2}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},maxTicksLimit:8}},y:{beginAtZero:true,ticks:{precision:0}}}}
+ });
+}
+
+/* =========================================================
+   SPECIES GUIDE AND PHOTO CARDS
+   ========================================================= */
+
+function renderSpeciesGuide(){
+ const counts=getSpeciesCounts(allRecords);
+ let list=Object.keys(counts).filter(n=>n!=="Unidentified bird").map(n=>({
+  scientific:n,count:counts[n],common:""
+ }));
+
+ if(!list.length){
+  list=featuredBirds.map(b=>({scientific:b.scientific,common:b.common,count:0}));
+ }else{
+  list=list.map(s=>{
+   const match=featuredBirds.find(b=>b.scientific.toLowerCase()===s.scientific.toLowerCase());
+   return {...s,common:match?.common||""};
+  });
+ }
+
+ const q=$("guideSearch").value.trim().toLowerCase();
+ list=list.filter(s=>(s.scientific+" "+s.common).toLowerCase().includes(q));
+
+ if($("speciesSort").value==="az")list.sort((a,b)=>a.scientific.localeCompare(b.scientific));
+ else list.sort((a,b)=>b.count-a.count);
+
+ list=list.slice(0,24);
+
+ if(!list.length){
+  $("speciesGuide").innerHTML="<div class='small'>No species match your search.</div>";
+  return;
+ }
+
+ $("speciesGuide").innerHTML=list.map((s,i)=>`
+  <article class="speciescard" onclick="showSpecies('${encodeURIComponent(s.scientific)}')">
+   <div id="birdphoto-${i}" data-bird-name="${escapeHTML(s.scientific)}" data-index="${i}">
+    ${placeholderHTML(s.scientific,"Loading photograph...")}
+   </div>
+   <div class="body">
+    <strong>${escapeHTML(s.common||s.scientific)}</strong>
+    <em>${escapeHTML(s.scientific)}</em>
+    <small>${s.count?numberFormat(s.count)+" records":"Guide species · not a confirmed sighting"}</small>
+    <small class="source-label" id="photo-source-${i}">Photo source being checked</small>
+   </div>
+  </article>
+ `).join("");
+
+ list.forEach((s,i)=>{
+  loadCardImage(s.scientific,i).then(result=>{
+   const label=$("photo-source-"+i);
+   if(label)label.textContent=result?"Image: "+result.source:"No image source available";
+  });
+ });
+
+ setImageStatus("Searching photographs for "+list.length+" visible species across four sources.");
+}
+
+async function loadCardImage(name,index){
+ const holder=$("birdphoto-"+index);
+ if(!holder)return;
+
+ holder.innerHTML=placeholderHTML(name,"Searching bird photo sources...");
+ const image=await resolveBirdImage(name);
+ const current=$("birdphoto-"+index);
+ if(!current)return;
+
+ if(image){
+  current.innerHTML=`
+   <img class="birdphoto" loading="lazy"
+    src="${escapeHTML(image.url)}"
+    alt="${escapeHTML(name)}"
+    referrerpolicy="no-referrer"
+    onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;photo-placeholder&quot;><b>🦜</b><span>Image unavailable</span></div>'">
+  `;
+ }else{
+  current.innerHTML=placeholderHTML(name,"No accessible photograph found");
+ }
+ return image;
+}
+
+function loadFeaturedSpecies(){
+ $("guideSearch").value="";
+ renderSpeciesGuide();
+ toast("Featured species guide loaded.");
+}
+
+/* =========================================================
+   SPECIES DETAIL
+   ========================================================= */
+
+async function getWikipediaDescription(name){
+ try{
+  const response=await fetch(WIKI_API+encodeURIComponent(name.replace(/ /g,"_")));
+  if(!response.ok)return "";
+  const data=await response.json();
+  return data.extract||"";
+ }catch(e){return "";}
+}
+
+async function showSpecies(encodedName){
+ const name=decodeURIComponent(encodedName);
+ const detail=$("speciesDetail");
+ detail.innerHTML="<b>"+escapeHTML(name)+"</b><p>Searching image and species information...</p>";
+
+ const [image,description]=await Promise.all([
+  resolveBirdImage(name),
+  getWikipediaDescription(name)
+ ]);
+
+ const matching=allRecords.filter(r=>r.scientificName.toLowerCase()===name.toLowerCase());
+
+ const photo=image?`
+  <img class="detailimg" src="${escapeHTML(image.url)}" alt="${escapeHTML(name)}" referrerpolicy="no-referrer">
+  <p class="small">
+   <b>Image source:</b> ${escapeHTML(image.source)}<br>
+   <b>Licence:</b> ${escapeHTML(image.license||"Check original source")}<br>
+   ${image.creator?"<b>Attribution:</b> "+escapeHTML(image.creator)+"<br>":""}
+   ${image.sourceURL?'<a target="_blank" rel="noopener" href="'+escapeHTML(image.sourceURL)+'">View original image source</a>':""}
+  </p>
+ `:`<div class="photo-placeholder"><b>🦜</b><span>No accessible photograph found</span></div>`;
+
+ detail.innerHTML=`
+  ${photo}
+  <h3 style="margin:10px 0 4px">${escapeHTML(name)}</h3>
+  <div class="detailbox">${escapeHTML(description||"No supplementary description was available from Wikipedia.")}</div>
+  <p class="small"><b>Records in current working dataset:</b> ${numberFormat(matching.length)}</p>
+  <p class="small"><b>Interpretation:</b> This is the number of loaded matching records, not an estimate of the bird population.</p>
+  <button class="btn secondary full" onclick="filterToSpecies('${encodeURIComponent(name)}')">FILTER MAP TO THIS SPECIES</button>
+  <button class="btn secondary full" onclick="addSpeciesToChecklist('${encodeURIComponent(name)}')">ADD TO PERSONAL CHECKLIST</button>
+ `;
+}
+function filterToSpecies(encoded){
+ $("speciesQuery").value=decodeURIComponent(encoded);
+ applyFilters();
+}
+function addSpeciesToChecklist(encoded){
+ $("checkSpecies").value=decodeURIComponent(encoded);
+ $("checkLocation").focus();
+}
+
+/* =========================================================
+   CHECKLIST
+   ========================================================= */
+
+function loadChecklist(){
+ try{checklist=JSON.parse(localStorage.getItem("silkyBirdChecklist")||"[]");}
+ catch(e){checklist=[];}
+ renderChecklist();
+}
+function saveChecklist(){
+ localStorage.setItem("silkyBirdChecklist",JSON.stringify(checklist));
+ renderChecklist();
+}
+function addChecklist(){
+ const species=$("checkSpecies").value.trim();
+ if(!species){toast("Enter a species name.");return;}
+ checklist.push({
+  species,
+  location:$("checkLocation").value.trim(),
+  date:$("checkDate").value,
+  added:new Date().toISOString()
+ });
+ saveChecklist();
+ $("checkSpecies").value="";
+ $("checkLocation").value="";
+ toast("Added to your personal checklist.");
+}
+function removeChecklist(i){
+ checklist.splice(i,1);
+ saveChecklist();
+}
+function renderChecklist(){
+ if(!checklist.length){
+  $("checklistView").textContent="No checklist entries yet.";
+  return;
+ }
+ $("checklistView").innerHTML=checklist.map((c,i)=>`
+  <div class="destination">
+   <div><strong>${escapeHTML(c.species)}</strong><small>${escapeHTML(c.location||"Location not supplied")} · ${escapeHTML(c.date||"No date")}</small></div>
+   <button class="btn danger" onclick="removeChecklist(${i})">×</button>
+  </div>
+ `).join("");
+}
+
+/* =========================================================
+   EXPORTS
+   ========================================================= */
+
+function toCSV(rows,fields){
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ return [fields.map(quote).join(","),...rows.map(r=>fields.map(f=>quote(r[f])).join(","))].join("\n");
+}
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
+}
+function exportCSV(){
+ if(!filteredRecords.length){toast("No filtered records to export.");return;}
+ const fields=["key","scientificName","commonName","longitude","latitude","eventDate","year","locality","stateProvince","basisOfRecord","institutionCode","datasetName","recordedBy","individualCount"];
+ downloadFile("SILKYSINGZ_Gambia_Bird_Occurrences.csv",toCSV(filteredRecords,fields),"text/csv");
+}
+function exportGeoJSON(){
+ if(!filteredRecords.length){toast("No filtered records to export.");return;}
+ const geo={
+  type:"FeatureCollection",
+  name:"SILKYSINGZ_Gambia_Bird_Occurrences",
+  features:filteredRecords.map(r=>({
+   type:"Feature",
+   geometry:{type:"Point",coordinates:[r.longitude,r.latitude]},
+   properties:{key:r.key,scientificName:r.scientificName,commonName:r.commonName,eventDate:r.eventDate,locality:r.locality,basisOfRecord:r.basisOfRecord}
+  }))
+ };
+ downloadFile("SILKYSINGZ_Gambia_Bird_Occurrences.geojson",JSON.stringify(geo,null,2),"application/geo+json");
+}
+function exportChecklist(){
+ downloadFile("SILKYSINGZ_Gambia_Bird_Checklist.csv",toCSV(checklist,["species","location","date","added"]),"text/csv");
+}
+
+/* =========================================================
+   IMPORTS
+   ========================================================= */
+
+function parseCSV(text){
+ const rows=[];let row=[],field="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i],next=text[i+1];
+  if(c==='"'&&quoted&&next==='"'){field+='"';i++;}
+  else if(c==='"')quoted=!quoted;
+  else if(c===","&&!quoted){row.push(field);field="";}
+  else if((c==="\n"||c==="\r")&&!quoted){
+   if(c==="\r"&&next==="\n")i++;
+   row.push(field);if(row.some(v=>v!==""))rows.push(row);
+   row=[];field="";
+  }else field+=c;
+ }
+ row.push(field);if(row.some(v=>v!==""))rows.push(row);
+ if(!rows.length)return [];
+ const headers=rows.shift().map(h=>h.trim());
+ return rows.map(values=>{
+  const o={};headers.forEach((h,i)=>o[h]=values[i]??"");return o;
+ });
+}
+function importCSV(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const rows=parseCSV(reader.result);let added=0;
+   rows.forEach(o=>{
+    const lon=Number(o.longitude??o.decimalLongitude);
+    const lat=Number(o.latitude??o.decimalLatitude);
+    if(!validGambiaPoint(lon,lat))return;
+    allRecords.push({
+     key:o.key||"import-"+Date.now()+"-"+added,
+     scientificName:o.scientificName||o.species||"Unidentified bird",
+     commonName:o.commonName||o.vernacularName||"",
+     longitude:lon,latitude:lat,
+     eventDate:o.eventDate||"",year:o.year||"",
+     locality:o.locality||"",stateProvince:o.stateProvince||"",
+     basisOfRecord:o.basisOfRecord||"IMPORTED",media:[]
+    });
+    added++;
+   });
+   applyFilters();log("Imported "+added+" valid CSV records.");
+   toast("CSV import complete: "+added+" records.");
+  }catch(e){toast("Could not parse CSV file.");}
+ };
+ reader.readAsText(file);
+}
+function importGeoJSON(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const json=JSON.parse(reader.result);let added=0;
+   (json.features||[]).forEach(f=>{
+    if(f.geometry?.type!=="Point")return;
+    const [lon,lat]=f.geometry.coordinates||[];
+    if(!validGambiaPoint(Number(lon),Number(lat)))return;
+    const p=f.properties||{};
+    allRecords.push({
+     key:p.key||"geojson-"+Date.now()+"-"+added,
+     scientificName:p.scientificName||p.species||"Unidentified bird",
+     commonName:p.commonName||"",
+     longitude:Number(lon),latitude:Number(lat),
+     eventDate:p.eventDate||"",year:p.year||"",
+     locality:p.locality||"",stateProvince:p.stateProvince||"",
+     basisOfRecord:p.basisOfRecord||"IMPORTED",media:[]
+    });
+    added++;
+   });
+   applyFilters();log("Imported "+added+" GeoJSON features.");
+   toast("GeoJSON import complete: "+added+" records.");
+  }catch(e){toast("Invalid GeoJSON file.");}
+ };
+ reader.readAsText(file);
+}
+
+/* =========================================================
+   DESTINATIONS AND STARTUP
+   ========================================================= */
+
+function renderDestinations(){
+ $("destinations").innerHTML=destinations.map((d,i)=>`
+  <div class="destination">
+   <div><strong>${escapeHTML(d.name)}</strong><small>${escapeHTML(d.type)}</small></div>
+   <button class="btn secondary" onclick="focusDestination(${i})">MAP</button>
+  </div>
+ `).join("");
+}
+function openAbout(){$("aboutModal").style.display="flex";}
+function closeAbout(){$("aboutModal").style.display="none";}
+
+function initialise(){
+ $("dateTo").value=new Date().toISOString().slice(0,10);
+ $("checkDate").value=new Date().toISOString().slice(0,10);
+
+ addDestinationMarkers();
+ renderDestinations();
+ loadChecklist();
+ renderSpeciesGuide();
+ updateDashboard();
+ resetMap();
+
+ setStatus("Ready · awaiting GBIF query");
+ log("Map and interface initialised.");
+ log("Country filter: GM (The Gambia).");
+ log("Taxonomic filter: Aves (birds).");
+ log("Bird image engine: GBIF, iNaturalist, Wikimedia Commons, Wikipedia.");
+ log("No records are loaded automatically. Select FETCH LIVE BIRD RECORDS.");
+}
+
+initialise();
+</script>
+</body>
+</html>

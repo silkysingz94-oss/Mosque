@@ -1,0 +1,1272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c25">
+<title>SILKYSINGZ GEOAI | Gambia Mosque Accessibility Intelligence</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<style>
+:root{
+ --forest:#102c25;
+ --forest2:#193d30;
+ --green:#39744e;
+ --gold:#d9b56d;
+ --cream:#f4f2e9;
+ --paper:#fffefa;
+ --ink:#26372e;
+ --muted:#718078;
+ --line:#e1e7df;
+ --red:#ce1126;
+ --blue:#0c1c8c;
+ --shadow:0 7px 24px rgba(16,44,37,.08);
+}
+*{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--ink);background:var(--cream);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+ height:76px;background:var(--forest);color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;border-bottom:4px solid var(--gold);gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brandicon{
+ width:43px;height:43px;border:1px solid #ffffff55;
+ border-radius:10px;background:#ffffff12;
+ display:grid;place-items:center;font-size:24px;
+}
+.brand h1{font-size:15px;letter-spacing:1.5px;margin:0}
+.brand p{font-size:9px;letter-spacing:2px;color:#d9cda9;margin:5px 0 0}
+.topright{display:flex;align-items:center;gap:12px}
+.status{font-size:10px;color:#d9e5da}
+.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d8b46a;margin-right:6px}
+.headbtn{background:#ffffff12;border:1px solid #ffffff55;color:white;padding:9px 12px;border-radius:7px;font-size:10px}
+.flag{height:5px;display:grid;grid-template-rows:1fr 1fr 1fr}
+.flag span:nth-child(1){background:var(--red)}
+.flag span:nth-child(2){background:var(--blue);border-block:1px solid white}
+.flag span:nth-child(3){background:var(--green)}
+
+.app{
+ height:calc(100vh - 86px);
+ min-height:650px;
+ padding:10px;
+ display:grid;
+ grid-template-columns:minmax(270px,1fr) minmax(350px,1fr) minmax(270px,1fr);
+ gap:10px;
+}
+.panel{
+ min-width:0;min-height:0;overflow-y:auto;
+ background:var(--paper);border:1px solid var(--line);
+ border-radius:11px;box-shadow:var(--shadow);
+}
+.panel::-webkit-scrollbar{width:6px}
+.panel::-webkit-scrollbar-thumb{background:#cbd5ca;border-radius:10px}
+.panelhead{
+ position:sticky;top:0;z-index:500;
+ padding:14px 15px 12px;background:var(--paper);
+ border-bottom:1px solid var(--line);
+}
+.eyebrow{font-size:9px;font-weight:900;color:var(--green);letter-spacing:1.6px}
+.panelhead h2{font-size:15px;margin:5px 0 0;color:var(--forest)}
+.section{padding:13px 14px;border-bottom:1px solid var(--line)}
+.section h3{
+ margin:0 0 10px;font-size:10px;letter-spacing:1px;
+ text-transform:uppercase;color:var(--forest);
+}
+label{display:block;font-size:10px;font-weight:800;color:#5b6a61;margin:9px 0 5px}
+input,select{
+ width:100%;padding:9px 10px;border:1px solid #dce4da;
+ background:white;border-radius:7px;font-size:11px;color:var(--ink);
+}
+input:focus,select:focus{outline:2px solid #39744e30;border-color:var(--green)}
+.btn{
+ border:0;border-radius:7px;background:var(--forest);
+ color:white;padding:10px 12px;font-size:10px;font-weight:800;
+}
+.btn:hover{background:var(--green)}
+.btn.secondary{background:#edf2eb;color:var(--forest);border:1px solid #dce5d9}
+.btn.gold{background:var(--gold);color:#302b20}
+.btn.red{background:#f8e9e9;color:#922b32}
+.btn.full{width:100%;margin-top:8px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btnrow .btn{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}0
+.small{font-size:9px;color:var(--muted);line-height:1.55}
+.checkline{display:flex;align-items:center;gap:7px;font-size:10px;margin:9px 0}
+.checkline input{width:auto}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{padding:10px;background:#f3f6f0;border:1px solid #e3e9df;border-radius:8px}
+.kpi b{display:block;font-size:21px;color:var(--forest)}
+.kpi span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.progress{height:6px;border-radius:9px;background:#e9eee7;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.log{
+ background:#f3f6f1;border-radius:7px;padding:8px;
+ font-size:9px;line-height:1.6;color:#5b6b60;
+ max-height:120px;overflow:auto;white-space:pre-wrap;
+}
+.mapcol{display:flex;flex-direction:column;overflow:hidden}
+.maphead{
+ padding:12px 14px;background:var(--forest2);color:white;
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.maphead h2{font-size:12px;margin:0}
+.maphead p{font-size:9px;color:#d1ded2;margin:4px 0 0}
+.maptools{display:flex;gap:5px;align-items:center}
+.maptools select{width:auto;max-width:115px;padding:7px;font-size:9px}
+.mapbody{flex:1;min-height:0;position:relative}
+#map{height:100%;width:100%;background:#e8eee5}
+.maplegend{
+ position:absolute;z-index:450;left:12px;bottom:14px;
+ background:white;padding:9px 11px;border-radius:8px;
+ box-shadow:var(--shadow);font-size:9px;line-height:1.9;
+}
+.legenddot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.mapfooter{
+ padding:9px 12px;background:white;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:8px;
+ font-size:9px;color:var(--muted);
+}
+.chartbox{height:190px;position:relative}
+.detailbox{background:#f4f6f1;padding:11px;border-radius:8px;font-size:10px;line-height:1.65}
+.mosquerow{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:9px;border:1px solid var(--line);border-radius:7px;
+ margin:7px 0;gap:7px;
+}
+.mosquerow strong{font-size:10px;display:block}
+.mosquerow small{font-size:9px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:9px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:9px;color:var(--muted);text-transform:uppercase}
+.notice{
+ background:#fff8e8;border:1px solid #ead8ad;color:#66532d;
+ border-radius:8px;padding:10px;font-size:9px;line-height:1.55;
+}
+footer{
+ background:var(--forest);color:#e4ebe3;padding:11px 18px;
+ font-size:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+#toast{
+ display:none;position:fixed;z-index:2000;bottom:18px;left:50%;
+ transform:translateX(-50%);background:#17392d;color:white;
+ padding:11px 15px;border-radius:8px;font-size:10px;box-shadow:var(--shadow);
+}
+.modal{
+ display:none;position:fixed;inset:0;z-index:1500;
+ background:#071b14b8;align-items:center;justify-content:center;padding:20px;
+}
+.modalbox{background:white;padding:20px;border-radius:12px;max-width:650px;width:100%;max-height:90vh;overflow:auto}
+.modalbox h2{font-size:16px;color:var(--forest)}
+@media(max-width:1050px){
+ .app{height:auto;min-height:0;grid-template-columns:1fr 1fr}
+ .mapcol{grid-column:1/-1;grid-row:1;height:62vh;min-height:430px}
+ .panel{min-height:570px}
+}
+@media(max-width:650px){
+ .topbar{height:auto;min-height:70px;padding:10px}
+ .brand h1{font-size:11px}
+ .topright .status{display:none}
+ .app{display:flex;flex-direction:column;height:auto}
+ .mapcol{height:58vh;min-height:390px}
+ .panel{overflow:visible;max-height:none}
+ footer{font-size:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <div class="brandicon">🕌</div>
+  <div>
+   <h1>SILKYSINGZ GEOAI</h1>
+   <p>THE GAMBIA · MOSQUE ACCESSIBILITY & UTILISATION INTELLIGENCE</p>
+  </div>
+ </div>
+ <div class="topright">
+  <div class="status"><span class="statusdot" id="statusDot"></span><span id="statusText">Awaiting data</span></div>
+  <button class="headbtn" onclick="openAbout()">METHODOLOGY</button>
+ </div>
+</header>
+<div class="flag"><span></span><span></span><span></span></div>
+
+<main class="app">
+
+<!-- LEFT PANEL -->
+<aside class="panel">
+ <div class="panelhead">
+  <div class="eyebrow">01 / Data acquisition & controls</div>
+  <h2>Mosque Mapping & Access Analysis</h2>
+ </div>
+
+ <section class="section">
+  <h3>Live mosque database</h3>
+  <p class="small">Retrieve mapped Muslim places of worship from OpenStreetMap. Results depend on community mapping completeness.</p>
+  <label>Data query</label>
+  <select id="queryMode">
+   <option value="mosques">Mosques / Masjids</option>
+   <option value="prayer">All Muslim prayer places</option>
+  </select>
+  <button class="btn full" id="fetchBtn" onclick="fetchMosques()">⬇ FETCH MOSQUES IN THE GAMBIA</button>
+  <div class="progress"><span id="fetchProgress"></span></div>
+  <p class="small" id="fetchMessage">No OSM data loaded.</p>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="retryMosques()">RETRY QUERY</button>
+   <button class="btn secondary" onclick="clearMosques()">CLEAR DATA</button>
+  </div>
+ </section>
+
+ <section class="section">
+  <h3>Spatial filters</h3>
+  <label>Locality / settlement search</label>
+  <input id="localitySearch" placeholder="e.g. Brikama, Banjul, Basse" oninput="applyFilters()">
+  <label>Mosque name search</label>
+  <input id="nameSearch" placeholder="Search mosque name" oninput="applyFilters()">
+  <label>Mapping status</label>
+  <select id="nameFilter" onchange="applyFilters()">
+   <option value="all">All mapped prayer places</option>
+   <option value="named">Named facilities</option>
+   <option value="unnamed">Unnamed facilities</option>
+  </select>
+  <label>Access distance</label>
+  <select id="accessDistance" onchange="runAccessAnalysis()">
+   <option value="500">500 metres</option>
+   <option value="1000" selected>1 kilometre</option>
+   <option value="2000">2 kilometres</option>
+   <option value="3000">3 kilometres</option>
+   <option value="5000">5 kilometres</option>
+  </select>
+  <div class="checkline"><input type="checkbox" id="clusterToggle" checked onchange="renderMosqueMap()"> Cluster mosque markers</div>
+  <div class="checkline"><input type="checkbox" id="catchmentToggle" checked onchange="renderCatchments()"> Display access catchments</div>
+  <div class="checkline"><input type="checkbox" id="destinationToggle" checked onchange="toggleMosques()"> Display mosque locations</div>
+ </section>
+
+ <section class="section">
+  <h3>Population-grid integration</h3>
+  <div class="notice">
+   To estimate the number of people within mosque access distances, import population-grid samples. The application will not invent population totals from mosque counts.
+  </div>
+  <label>Import population grid CSV</label>
+  <input type="file" id="populationFile" accept=".csv" onchange="importPopulation(event)">
+  <p class="small">Required columns: <b>longitude, latitude, population</b>. Each row represents a population grid cell or sampled location. Use a consistent population year and resolution.</p>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="downloadPopulationTemplate()">DOWNLOAD CSV TEMPLATE</button>
+   <button class="btn secondary" onclick="clearPopulation()">CLEAR GRID</button>
+  </div>
+  <p class="small" id="populationStatus">No population grid imported.</p>
+ </section>
+
+ <section class="section">
+  <h3>Actual mosque utilisation survey</h3>
+  <p class="small">Import field-survey counts separately from population accessibility estimates.</p>
+  <label>Import attendance survey CSV</label>
+  <input type="file" id="attendanceFile" accept=".csv" onchange="importAttendance(event)">
+  <p class="small">Required: mosque_name, daily_attendance, friday_attendance. Optional: survey_date, locality.</p>
+  <button class="btn secondary full" onclick="downloadAttendanceTemplate()">DOWNLOAD SURVEY TEMPLATE</button>
+  <p class="small" id="attendanceStatus">No attendance survey imported.</p>
+ </section>
+
+ <section class="section">
+  <h3>Data management</h3>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="exportMosquesCSV()">EXPORT MOSQUES CSV</button>
+   <button class="btn secondary" onclick="exportMosquesGeoJSON()">EXPORT GEOJSON</button>
+  </div>
+  <button class="btn secondary full" onclick="exportAccessCSV()">EXPORT ACCESS ANALYSIS</button>
+  <button class="btn secondary full" onclick="exportAttendanceCSV()">EXPORT ATTENDANCE DATA</button>
+ </section>
+
+ <section class="section">
+  <h3>Processing log</h3>
+  <div class="log" id="log">Platform initialised. Waiting for data.</div>
+ </section>
+</aside>
+
+<!-- CENTRE MAP -->
+<section class="panel mapcol">
+ <div class="maphead">
+  <div>
+   <h2>MOSQUE DISTRIBUTION & ACCESSIBILITY</h2>
+   <p>Mosque locations · Service catchments · Population-grid access</p>
+  </div>
+  <div class="maptools">
+   <select id="basemap" onchange="changeBasemap()">
+    <option value="osm">OSM</option>
+    <option value="satellite">Satellite</option>
+    <option value="terrain">Terrain</option>
+    <option value="dark">Dark</option>
+   </select>
+   <button class="headbtn" onclick="resetMap()">RESET</button>
+  </div>
+ </div>
+ <div class="mapbody">
+  <div id="map"></div>
+  <div class="maplegend">
+   <div><span class="legenddot" style="background:#ce1126"></span>Mapped mosque</div>
+   <div><span class="legenddot" style="background:#d9b56d"></span>Access catchment</div>
+   <div><span class="legenddot" style="background:#39744e"></span>Selected mosque</div>
+  </div>
+ </div>
+ <div class="mapfooter">
+  <span id="mapCount">0 mapped mosques</span>
+  <span>WGS 84 · OpenStreetMap</span>
+ </div>
+</section>
+
+<!-- RIGHT PANEL -->
+<aside class="panel">
+ <div class="panelhead">
+  <div class="eyebrow">02 / Accessibility & utilisation</div>
+  <h2>Spatial Statistics & Indicators</h2>
+ </div>
+
+ <section class="section">
+  <h3>Mapped facility indicators</h3>
+  <div class="kpis">
+   <div class="kpi"><b id="kpiMosques">0</b><span>Mapped facilities</span></div>
+   <div class="kpi"><b id="kpiNamed">0</b><span>Named facilities</span></div>
+   <div class="kpi"><b id="kpiPopulation">—</b><span>Population grid total</span></div>
+   <div class="kpi"><b id="kpiAccessible">—</b><span>Population within access</span></div>
+  </div>
+  <p class="small" id="indicatorNote">Load mosque records and population grid to calculate accessibility.</p>
+ </section>
+
+ <section class="section">
+  <h3>Population accessibility by distance</h3>
+  <div class="chartbox"><canvas id="accessChart"></canvas></div>
+  <p class="small">Population-grid cells counted once when their nearest mapped mosque is within the selected distance. Not actual attendance.</p>
+ </section>
+
+ <section class="section">
+  <h3>Mosque distribution</h3>
+  <div class="chartbox"><canvas id="distributionChart"></canvas></div>
+ </section>
+
+ <section class="section">
+  <h3>Attendance survey results</h3>
+  <div class="kpis">
+   <div class="kpi"><b id="kpiDaily">—</b><span>Daily attendance</span></div>
+   <div class="kpi"><b id="kpiFriday">—</b><span>Friday attendance</span></div>
+  </div>
+  <p class="small" id="attendanceNote">Actual attendance is unavailable until survey data is imported.</p>
+  <div class="chartbox"><canvas id="attendanceChart"></canvas></div>
+ </section>
+
+ <section class="section">
+  <h3>Selected mosque profile</h3>
+  <div class="detailbox" id="mosqueDetail">Select a mosque marker on the map or a mosque in the list.</div>
+ </section>
+
+ <section class="section">
+  <h3>Mosque register</h3>
+  <input id="registerSearch" placeholder="Search loaded mosque register" oninput="renderRegister()">
+  <div id="mosqueRegister" class="small">No mosque records loaded.</div>
+ </section>
+
+ <section class="section">
+  <h3>Access analysis results</h3>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>Distance</th><th>People</th><th>Share</th></tr></thead>
+    <tbody id="accessTable"><tr><td colspan="3">Import a population grid to calculate.</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+</aside>
+</main>
+
+<footer>
+ <span>PRODUCED BY ANSU SINGHATEH · GIS ANALYST | GIS / CARTOGRAPHY UNIT | GAMBIA BUREAU OF STATISTICS</span>
+ <span>SILKYSINGZ GEOAI · GBoS GEOAI · RESEARCH AND EDUCATIONAL USE</span>
+</footer>
+
+<div id="toast"></div>
+
+<div class="modal" id="aboutModal" onclick="if(event.target===this)closeAbout()">
+ <div class="modalbox">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <h2>Methodology & data limitations</h2>
+   <button class="btn secondary" onclick="closeAbout()">CLOSE</button>
+  </div>
+  <h3>1. Mosque locations</h3>
+  <p class="small">Mosque and Muslim place-of-worship features are retrieved from OpenStreetMap. The dataset is community-maintained and may contain omissions, duplicate features, outdated information or classification inconsistencies.</p>
+  <h3>2. Population accessibility</h3>
+  <p class="small">Population accessibility is calculated from imported population-grid points. Each grid cell is assigned to its nearest mapped mosque using straight-line distance. The sum of population in cells within the selected distance is reported as potentially accessible population.</p>
+  <h3>3. Important limitations</h3>
+  <p class="small">Straight-line distance is not walking-network distance. Rivers, roads, bridges, barriers, travel time, facility capacity, gender-specific facilities, opening times and actual attendance are not inferred. Population within a radius is not proof that every person uses that mosque.</p>
+  <h3>4. Actual utilisation</h3>
+  <p class="small">Daily and Friday attendance are only calculated from user-imported field-survey records. They are never derived from population-grid data or mosque counts.</p>
+  <h3>5. Population source</h3>
+  <p class="small">WorldPop population estimates may be used as an external population-grid source. Check the dataset year, resolution, licence and metadata before using it in official reporting.</p>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================================
+   SILKYSINGZ GEOAI
+   THE GAMBIA | MOSQUE ACCESSIBILITY & UTILISATION
+   Data: OpenStreetMap Overpass API
+   Population: user-imported population-grid CSV
+   Attendance: user-imported survey CSV
+   ========================================================== */
+
+const COUNTRY_BOUNDS=[[13.0,-16.9],[13.9,-13.7]];
+
+const OVERPASS_SERVERS=[
+ "https://overpass-api.de/api/interpreter",
+ "https://overpass.kumi.systems/api/interpreter",
+ "https://overpass.nchc.org.tw/api/interpreter"
+];
+
+let allMosques=[];
+let filteredMosques=[];
+let populationCells=[];
+let attendanceRecords=[];
+let accessResults=[];
+let selectedMosque=null;
+let currentOverpass=0;
+let isLoading=false;
+
+let mosqueLayer=null;
+let catchmentLayer=null;
+let selectedLayer=null;
+let currentBasemap=null;
+let baseLayers={};
+
+let accessChart=null;
+let distributionChart=null;
+let attendanceChart=null;
+
+const $=id=>document.getElementById(id);
+
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function fmt(n){
+ return Number(n||0).toLocaleString(undefined,{maximumFractionDigits:0});
+}
+function log(message){
+ const el=$("log");
+ el.textContent+="\n["+new Date().toLocaleTimeString()+"] "+message;
+ el.scrollTop=el.scrollHeight;
+}
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",3500);
+}
+function setStatus(message,good=false){
+ $("statusText").textContent=message;
+ $("statusDot").style.background=good?"#65c98b":"#d9b56d";
+}
+
+/* ==========================================================
+   MAP INITIALISATION
+   ========================================================== */
+
+const map=L.map("map",{zoomControl:true,preferCanvas:true}).setView([13.45,-15.55],8);
+
+baseLayers.osm=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+ maxZoom:19,attribution:"© OpenStreetMap contributors"
+});
+baseLayers.satellite=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+ maxZoom:19,attribution:"Tiles © Esri"
+});
+baseLayers.terrain=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{
+ maxZoom:18,attribution:"Tiles © Esri"
+});
+baseLayers.dark=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",{
+ maxZoom:19,attribution:"© CARTO" 
+});
+baseLayers.osm.addTo(map);    
+currentBasemap=baseLayers.osm;
+
+mosqueLayer=L.markerClusterGroup({chunkedLoading:true,showCoverageOnHover:false});
+catchmentLayer=L.layerGroup().addTo(map);
+selectedLayer=L.layerGroup().addTo(map);
+
+function changeBasemap(){
+ if(currentBasemap)map.removeLayer(currentBasemap);
+ currentBasemap=baseLayers[$("basemap").value]||baseLayers.osm;
+ currentBasemap.addTo(map);
+ currentBasemap.bringToBack();
+}
+function resetMap(){map.fitBounds(COUNTRY_BOUNDS);}
+function toggleMosques(){
+ if($("destinationToggle").checked){
+  if(!map.hasLayer(mosqueLayer))mosqueLayer.addTo(map);
+ }else{
+  map.removeLayer(mosqueLayer);
+ }
+}
+
+/* ==========================================================
+   OPENSTREETMAP / OVERPASS DATA
+   ========================================================== */
+
+function buildOverpassQuery(){
+ const mode=$("queryMode").value;
+ let body;
+
+ if(mode==="mosques"){
+  body=`
+   nwr["amenity"="place_of_worship"]["religion"="muslim"](area.gambia);
+   nwr["building"="mosque"](area.gambia);
+   nwr["amenity"="place_of_worship"]["name"~"mosque|masjid",i](area.gambia);
+  `;
+ }else{
+  body=`
+   nwr["amenity"="place_of_worship"]["religion"="muslim"](area.gambia);
+   nwr["building"="mosque"](area.gambia);
+   nwr["amenity"="place_of_worship"]["name"~"mosque|masjid|musalla|musalla",i](area.gambia);
+  `;
+ }
+
+ return `
+ [out:json][timeout:90];
+ area["ISO3166-1"="GM"]["admin_level"="2"]->.gambia;
+ (
+  ${body}
+ );
+ out center tags;
+ `;
+}
+
+function buildFallbackQuery(){
+ return `
+ [out:json][timeout:90];
+ (
+  nwr["amenity"="place_of_worship"]["religion"="muslim"](13.0,-16.9,13.9,-13.7);
+  nwr["building"="mosque"](13.0,-16.9,13.9,-13.7);
+  nwr["amenity"="place_of_worship"]["name"~"mosque|masjid",i](13.0,-16.9,13.9,-13.7);
+ );
+ out center tags;
+ `;
+}
+
+function getElementCoordinates(el){
+ if(el.type==="node")return [el.lon,el.lat];
+ if(el.center)return [el.center.lon,el.center.lat];
+ if(el.geometry&&el.geometry.length){
+  const points=el.geometry;
+  const lat=points.reduce((s,p)=>s+p.lat,0)/points.length;
+  const lon=points.reduce((s,p)=>s+p.lon,0)/points.length;
+  return [lon,lat];
+ }
+ return null;
+}
+
+function classifyMosque(tags){
+ const amenity=String(tags.amenity||"").toLowerCase();
+ const religion=String(tags.religion||"").toLowerCase();
+ const building=String(tags.building||"").toLowerCase();
+ const name=String(tags.name||"").toLowerCase();
+
+ if(religion==="muslim"||building==="mosque"||/mosque|masjid|musalla/.test(name)){
+  return "Muslim place of worship";
+ }
+ if(amenity==="place_of_worship")return "Place of worship";
+ return "Mosque / prayer facility";
+}
+
+function normalizeElement(el){
+ const tags=el.tags||{};
+ const coords=getElementCoordinates(el);
+ if(!coords)return null;
+
+ const lon=Number(coords[0]),lat=Number(coords[1]);
+ if(!Number.isFinite(lon)||!Number.isFinite(lat))return null;
+ if(lon < -16.9 || lon > -13.7 || lat < 13.0 || lat > 13.9)return null;
+
+ const name=tags.name||tags["name:en"]||tags["name:ar"]||"Unnamed mosque";
+ const locality=tags["addr:city"]||tags["addr:town"]||
+  tags["addr:village"]||tags["addr:suburb"]||
+  tags["addr:place"]||tags["is_in"]||tags["addr:district"]||"";
+
+ return {
+  id:el.type+"/"+el.id,
+  osmType:el.type,
+  osmId:el.id,
+  name:name,
+  locality:locality,
+  longitude:lon,
+  latitude:lat,
+  category:classifyMosque(tags),
+  religion:tags.religion||"",
+  denomination:tags.denomination||"",
+  operator:tags.operator||"",
+  capacity:tags.capacity||"",
+  wheelchair:tags.wheelchair||"",
+  openingHours:tags.opening_hours||"",
+  address:tags["addr:full"]||tags["addr:street"]||"",
+  website:tags.website||"",
+  phone:tags.phone||"",
+  tags:tags
+ };
+}
+
+async function fetchMosques(){
+ if(isLoading)return;
+ isLoading=true;
+ $("fetchBtn").disabled=true;
+ $("fetchBtn").textContent="RETRIEVING DATA...";
+ $("fetchProgress").style.width="15%";
+ setStatus("Connecting to OpenStreetMap");
+ log("Starting Overpass query for Muslim places of worship.");
+
+ const query=buildOverpassQuery();
+ let successful=false;
+ let lastError=null;
+
+ for(let i=0;i<OVERPASS_SERVERS.length;i++){
+  try{
+   $("fetchMessage").textContent="Querying Overpass server "+(i+1)+" of "+OVERPASS_SERVERS.length+"...";
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),110000);
+
+   const response=await fetch(OVERPASS_SERVERS[i],{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+    body:"data="+encodeURIComponent(query),
+    signal:controller.signal
+   });
+   clearTimeout(timer);
+
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const data=await response.json();
+
+   const elements=data.elements||[];
+   const parsed=elements.map(normalizeElement).filter(Boolean);
+   const unique=new Map();
+   parsed.forEach(m=>unique.set(m.id,m));
+
+   if(unique.size===0)throw new Error("No mosque features returned.");
+
+   allMosques=Array.from(unique.values());
+   currentOverpass=i;
+   successful=true;
+   break;
+
+  }catch(error){
+   lastError=error;
+   log("Overpass server "+(i+1)+" failed: "+error.message);
+  }
+ }
+
+ if(!successful){
+  /* Try bounding-box query as a fallback */
+  try{
+   const response=await fetch(OVERPASS_SERVERS[0],{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+    body:"data="+encodeURIComponent(buildFallbackQuery())
+   });
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const data=await response.json();
+   const unique=new Map();
+   (data.elements||[]).map(normalizeElement).filter(Boolean).forEach(m=>unique.set(m.id,m));
+   allMosques=Array.from(unique.values());
+   successful=allMosques.length>0;
+  }catch(error){
+   lastError=error;
+  }
+ }
+
+ if(successful){
+  $("fetchProgress").style.width="100%";
+  $("fetchMessage").textContent=fmt(allMosques.length)+" unique mapped features retrieved.";
+  log("Retrieved "+allMosques.length+" mosque / Muslim prayer-place features.");
+  setStatus("OpenStreetMap data loaded",true);
+  applyFilters();
+  toast("Loaded "+fmt(allMosques.length)+" mapped features.");
+ }else{
+  $("fetchMessage").textContent="Could not retrieve data. Try again later.";
+  setStatus("Data service unavailable");
+  log("Query failed: "+(lastError?.message||"Unknown error"));
+  toast("Overpass could not respond. Retry later.");
+ }
+
+ isLoading=false;
+ $("fetchBtn").disabled=false;
+ $("fetchBtn").textContent="⬇ FETCH MOSQUES IN THE GAMBIA";
+}
+
+function retryMosques(){
+ fetchMosques();
+}
+function clearMosques(){
+ allMosques=[];
+ filteredMosques=[];
+ selectedMosque=null;
+ applyFilters();
+ $("fetchMessage").textContent="Working dataset cleared.";
+ log("Mosque records cleared.");
+}
+
+/* ==========================================================
+   FILTERS AND MOSQUE MAP
+   ========================================================== */
+
+function applyFilters(){
+ const locality=$("localitySearch").value.trim().toLowerCase();
+ const name=$("nameSearch").value.trim().toLowerCase();
+ const named=$("nameFilter").value;
+
+ filteredMosques=allMosques.filter(m=>{
+  if(locality&&!m.locality.toLowerCase().includes(locality)&&
+     !String(m.address).toLowerCase().includes(locality)&&
+     !String(m.name).toLowerCase().includes(locality))return false;
+  if(name&&!m.name.toLowerCase().includes(name))return false;
+  if(named==="named"&&m.name==="Unnamed mosque")return false;
+  if(named==="unnamed"&&m.name!=="Unnamed mosque")return false;
+  return true;
+ });
+
+ renderMosqueMap();
+ updateDashboard();
+ renderRegister();
+ runAccessAnalysis();
+}
+
+function markerPopup(m){
+ return `
+ <div style="min-width:190px">
+  <b>${escapeHTML(m.name)}</b><br>
+  <small>${escapeHTML(m.category)}</small><br>
+  <small>${escapeHTML(m.locality||"Locality not tagged")}</small><br>
+  <small>${escapeHTML(m.address||"No address recorded")}</small><br><br>
+  <button onclick="selectMosqueById('${encodeURIComponent(m.id)}')">VIEW MOSQUE PROFILE</button>
+  ${m.osmId?'<br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/'+escapeHTML(m.osmType)+'/'+escapeHTML(m.osmId)+'">Open OSM feature</a>':""}
+ </div>`;
+}
+
+function renderMosqueMap(){
+ mosqueLayer.clearLayers();
+ selectedLayer.clearLayers();
+
+ filteredMosques.forEach(m=>{
+  const marker=L.circleMarker([m.latitude,m.longitude],{
+   radius:6,fillColor:"#ce1126",color:"#fff",
+   weight:1,fillOpacity:.9
+  }).bindPopup(markerPopup(m));
+
+  marker.on("click",()=>showMosque(m));
+  if($("clusterToggle").checked)mosqueLayer.addLayer(marker);
+  else marker.addTo(map);
+ });
+
+ if($("clusterToggle").checked){
+  if($("destinationToggle").checked&&!map.hasLayer(mosqueLayer))mosqueLayer.addTo(map);
+  if(!$("destinationToggle").checked&&map.hasLayer(mosqueLayer))map.removeLayer(mosqueLayer);
+ }else{
+  if(map.hasLayer(mosqueLayer))map.removeLayer(mosqueLayer);
+  if($("destinationToggle").checked){
+   filteredMosques.forEach(m=>{
+    L.circleMarker([m.latitude,m.longitude],{
+     radius:6,fillColor:"#ce1126",color:"#fff",weight:1,fillOpacity:.9
+    }).bindPopup(markerPopup(m)).on("click",()=>showMosque(m)).addTo(map);
+   });
+  }
+ }
+
+ $("mapCount").textContent=fmt(filteredMosques.length)+" visible mosque features";
+ renderCatchments();
+}
+
+function selectMosqueById(encoded){
+ const id=decodeURIComponent(encoded);
+ const m=allMosques.find(x=>x.id===id);
+ if(m)showMosque(m);
+}
+
+function showMosque(m){
+ selectedMosque=m;
+ selectedLayer.clearLayers();
+
+ L.circleMarker([m.latitude,m.longitude],{
+  radius:10,fillColor:"#39744e",color:"#fff",
+  weight:3,fillOpacity:1
+ }).addTo(selectedLayer);
+
+ const survey=attendanceRecords.filter(a=>
+  a.mosque_name.toLowerCase()===m.name.toLowerCase()
+ );
+ const daily=survey.reduce((s,a)=>s+(Number(a.daily_attendance)||0),0);
+ const friday=survey.reduce((s,a)=>s+(Number(a.friday_attendance)||0),0);
+
+ $("mosqueDetail").innerHTML=`
+  <b style="font-size:13px">${escapeHTML(m.name)}</b><br>
+  <span>${escapeHTML(m.category)}</span><br><br>
+  <b>Locality:</b> ${escapeHTML(m.locality||"Not recorded")}<br>
+  <b>Address:</b> ${escapeHTML(m.address||"Not recorded")}<br>
+  <b>Coordinates:</b> ${m.latitude.toFixed(6)}, ${m.longitude.toFixed(6)}<br>
+  <b>Denomination:</b> ${escapeHTML(m.denomination||"Not recorded")}<br>
+  <b>Operator:</b> ${escapeHTML(m.operator||"Not recorded")}<br>
+  <b>Capacity tag:</b> ${escapeHTML(m.capacity||"Not recorded")}<br>
+  <b>Wheelchair access:</b> ${escapeHTML(m.wheelchair||"Not recorded")}<br>
+  <b>Opening hours:</b> ${escapeHTML(m.openingHours||"Not recorded")}<br>
+  <b>Survey daily attendance:</b> ${survey.length?fmt(daily):"No matching survey"}<br>
+  <b>Survey Friday attendance:</b> ${survey.length?fmt(friday):"No matching survey"}<br><br>
+  <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/${escapeHTML(m.osmType)}/${escapeHTML(m.osmId)}">Open this feature in OpenStreetMap</a>
+ `;
+
+ map.setView([m.latitude,m.longitude],15);
+ log("Selected mosque: "+m.name);
+}
+
+/* ==========================================================
+   ACCESS CATCHMENTS
+   ========================================================== */
+
+function haversineMeters(lon1,lat1,lon2,lat2){
+ const R=6371000;
+ const rad=x=>x*Math.PI/180;
+ const dLat=rad(lat2-lat1);
+ const dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+
+  Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return 2*R*Math.asin(Math.sqrt(a));
+}
+
+function renderCatchments(){
+ catchmentLayer.clearLayers();
+ if(!$("catchmentToggle").checked)return;
+
+ const radius=Number($("accessDistance").value);
+ const limit=filteredMosques.length>1200?1200:filteredMosques.length;
+
+ filteredMosques.slice(0,limit).forEach(m=>{
+  L.circle([m.latitude,m.longitude],{
+   radius:radius,
+   color:"#b18b43",
+   weight:.8,
+   opacity:.5,
+   fillColor:"#d9b56d",
+   fillOpacity:.045,
+   interactive:false
+  }).addTo(catchmentLayer);
+ });
+}
+
+function nearestMosqueForCell(cell){
+ let nearest=null;
+ let min=Infinity;
+
+ for(const m of filteredMosques){
+  const d=haversineMeters(cell.longitude,cell.latitude,m.longitude,m.latitude);
+  if(d<min){min=d;nearest=m;}
+ }
+ return {mosque:nearest,distance:min};
+}
+
+function runAccessAnalysis(){
+ renderCatchments();
+
+ if(!populationCells.length){
+  accessResults=[];
+  $("kpiPopulation").textContent="—";
+  $("kpiAccessible").textContent="—";
+  $("indicatorNote").textContent="Import a population grid to estimate population accessibility.";
+  $("accessTable").innerHTML="<tr><td colspan='3'>Population grid not imported.</td></tr>";
+  renderAccessChart();
+  return;
+ }
+
+ if(!filteredMosques.length){
+  $("kpiPopulation").textContent=fmt(populationCells.reduce((s,c)=>s+c.population,0));
+  $("kpiAccessible").textContent="0";
+  $("indicatorNote").textContent="No mosque features are available in the current filter.";
+  $("accessTable").innerHTML="<tr><td colspan='3'>No mosque features to analyse.</td></tr>";
+  return;
+ }
+
+ const distances=[500,1000,2000,3000,5000];
+ const totals={};
+ distances.forEach(d=>totals[d]=0);
+
+ let totalPop=0;
+ let assigned=0;
+ const byMosque={};
+
+ for(const cell of populationCells){
+  totalPop+=cell.population;
+  const nearest=nearestMosqueForCell(cell);
+  if(!nearest.mosque)continue;
+
+  assigned+=cell.population;
+  const id=nearest.mosque.id;
+
+  if(!byMosque[id]){
+   byMosque[id]={mosque:nearest.mosque,population:0,cells:0};
+  }
+  byMosque[id].population+=cell.population;
+  byMosque[id].cells++;
+
+  distances.forEach(d=>{
+   if(nearest.distance<=d)totals[d]+=cell.population;
+  });
+ }
+
+ accessResults=distances.map(d=>({
+  distance:d,
+  population:totals[d],
+  share:totalPop?totals[d]/totalPop*100:0
+ }));
+
+ const selectedDistance=Number($("accessDistance").value);
+ const accessible=totals[selectedDistance]||0;
+
+ $("kpiPopulation").textContent=fmt(totalPop);
+ $("kpiAccessible").textContent=fmt(accessible);
+ $("indicatorNote").textContent=
+  "Population grid total: "+fmt(totalPop)+
+  ". Cells assigned to a nearest mapped mosque: "+fmt(assigned)+
+  ". Straight-line distance model.";
+
+ $("accessTable").innerHTML=accessResults.map(r=>`
+  <tr>
+   <td>${r.distance>=1000?(r.distance/1000)+" km":r.distance+" m"}</td>
+   <td>${fmt(r.population)}</td>
+   <td>${r.share.toFixed(1)}%</td>
+  </tr>
+ `).join("");
+
+ renderAccessChart();
+
+ window.mosqueAccessByMosque=Object.values(byMosque);
+ log("Access analysis completed for "+populationCells.length+" population cells.");
+}
+
+/* ==========================================================
+   DASHBOARD AND CHARTS
+   ========================================================== */
+
+function updateDashboard(){
+ const named=filteredMosques.filter(m=>m.name!=="Unnamed mosque").length;
+ $("kpiMosques").textContent=fmt(filteredMosques.length);
+ $("kpiNamed").textContent=fmt(named);
+
+ const localityCounts={};
+ filteredMosques.forEach(m=>{
+  const key=m.locality||"Locality not recorded";
+  localityCounts[key]=(localityCounts[key]||0)+1;
+ });
+
+ const top=Object.entries(localityCounts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+
+ if(distributionChart)distributionChart.destroy();
+ distributionChart=new Chart($("distributionChart"),{
+  type:"bar",
+  data:{
+   labels:top.map(x=>x[0]),
+   datasets:[{
+    label:"Mapped mosques",
+    data:top.map(x=>x[1]),
+    backgroundColor:"#39744e",
+    borderRadius:4
+   }]
+  },
+  options:{
+   responsive:true,maintainAspectRatio:false,indexAxis:"y",
+   plugins:{legend:{display:false}},
+   scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{ticks:{font:{size:9}}}}
+  }
+ });
+
+ updateAttendanceDashboard();
+}
+
+function renderAccessChart(){
+ if(accessChart)accessChart.destroy();
+ accessChart=new Chart($("accessChart"),{
+  type:"bar",
+  data:{
+   labels:accessResults.map(r=>r.distance>=1000?(r.distance/1000)+" km":r.distance+" m"),
+   datasets:[{
+    label:"Population within access distance",
+    data:accessResults.map(r=>r.population),
+    backgroundColor:"#d9b56d",
+    borderRadius:4
+   }]
+  },
+  options:{
+   responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false}},
+   scales:{y:{beginAtZero:true,ticks:{callback:v=>Number(v).toLocaleString()}}}
+  }
+ });
+}
+
+function updateAttendanceDashboard(){
+ const daily=attendanceRecords.reduce((s,a)=>s+(Number(a.daily_attendance)||0),0);
+ const friday=attendanceRecords.reduce((s,a)=>s+(Number(a.friday_attendance)||0),0);
+
+ $("kpiDaily").textContent=attendanceRecords.length?fmt(daily):"—";
+ $("kpiFriday").textContent=attendanceRecords.length?fmt(friday):"—";
+ $("attendanceNote").textContent=attendanceRecords.length?
+  attendanceRecords.length+" imported survey records. Figures represent the imported observations only.":
+  "Actual attendance is unavailable until survey data is imported.";
+
+ if(attendanceChart)attendanceChart.destroy();
+
+ const labels=attendanceRecords.slice(0,12).map(a=>a.mosque_name);
+ attendanceChart=new Chart($("attendanceChart"),{
+  type:"bar",
+  data:{
+   labels:labels,
+   datasets:[
+    {label:"Daily",data:attendanceRecords.slice(0,12).map(a=>Number(a.daily_attendance)||0),backgroundColor:"#39744e"},
+    {label:"Friday",data:attendanceRecords.slice(0,12).map(a=>Number(a.friday_attendance)||0),backgroundColor:"#d9b56d"}
+   ]
+  },
+  options:{
+   responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{position:"bottom",labels:{font:{size:9}}}},
+   scales:{x:{ticks:{font:{size:8},maxRotation:60,minRotation:30}},y:{beginAtZero:true}}
+  }
+ });
+}
+
+/* ==========================================================
+   MOSQUE REGISTER
+   ========================================================== */
+
+function renderRegister(){
+ const q=$("registerSearch").value.trim().toLowerCase();
+ const rows=filteredMosques.filter(m=>
+  (m.name+" "+m.locality+" "+m.address).toLowerCase().includes(q)
+ ).slice(0,100);
+
+ if(!rows.length){
+  $("mosqueRegister").innerHTML="No matching mosque records.";
+  return;
+ }
+
+ $("mosqueRegister").innerHTML=rows.map(m=>`
+  <div class="mosquerow">
+   <div>
+    <strong>${escapeHTML(m.name)}</strong>
+    <small>${escapeHTML(m.locality||"Locality not recorded")}</small>
+   </div>
+   <button class="btn secondary" onclick="selectMosqueById('${encodeURIComponent(m.id)}')">VIEW</button>
+  </div>
+ `).join("");
+}
+
+/* ==========================================================
+   CSV PARSER
+   ========================================================== */
+
+function parseCSV(text){
+ const rows=[];
+ let row=[],field="",quoted=false;
+
+ for(let i=0;i<text.length;i++){
+  const c=text[i],next=text[i+1];
+
+  if(c==='"'&&quoted&&next==='"'){field+='"';i++;}
+  else if(c==='"'){quoted=!quoted;}
+  else if(c===","&&!quoted){row.push(field);field="";}
+  else if((c==="\n"||c==="\r")&&!quoted){
+   if(c==="\r"&&next==="\n")i++;
+   row.push(field);
+   if(row.some(v=>v!==""))rows.push(row);
+   row=[];field="";
+  }else field+=c;
+ }
+
+ row.push(field);
+ if(row.some(v=>v!==""))rows.push(row);
+
+ if(!rows.length)return [];
+ const headers=rows.shift().map(h=>h.trim().toLowerCase());
+
+ return rows.map(values=>{
+  const obj={};
+  headers.forEach((h,i)=>obj[h]=String(values[i]??"").trim());
+  return obj;
+ });
+}
+
+function importPopulation(event){
+ const file=event.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const rows=parseCSV(reader.result);
+   const parsed=rows.map(r=>({
+    longitude:Number(r.longitude??r.lon??r.x),
+    latitude:Number(r.latitude??r.lat??r.y),
+    population:Number(r.population??r.pop??r.people)
+   })).filter(c=>
+    Number.isFinite(c.longitude)&&Number.isFinite(c.latitude)&&
+    Number.isFinite(c.population)&&c.population>=0&&
+    c.longitude>=-16.9&&c.longitude<=-13.7&&
+    c.latitude>=13.0&&c.latitude<=13.9
+   );
+
+   if(!parsed.length)throw new Error("No valid population cells found.");
+
+   populationCells=parsed;
+   $("populationStatus").textContent=fmt(parsed.length)+" valid population cells imported.";
+   log("Imported "+parsed.length+" population-grid points.");
+   runAccessAnalysis();
+   toast("Population grid imported.");
+  }catch(error){
+   toast("Population CSV error: "+error.message);
+  }
+ };
+ reader.readAsText(file);
+}
+
+function clearPopulation(){
+ populationCells=[];
+ $("populationStatus").textContent="No population grid imported.";
+ runAccessAnalysis();
+ log("Population grid cleared.");
+}
+
+function importAttendance(event){
+ const file=event.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const rows=parseCSV(reader.result);
+   attendanceRecords=rows.map(r=>({
+    mosque_name:r.mosque_name||r.name||"",
+    daily_attendance:Number(r.daily_attendance)||0,
+    friday_attendance:Number(r.friday_attendance)||0,
+    survey_date:r.survey_date||r.date||"",
+    locality:r.locality||""
+   })).filter(r=>r.mosque_name);
+
+   $("attendanceStatus").textContent=fmt(attendanceRecords.length)+" survey records imported.";
+   updateAttendanceDashboard();
+   log("Imported "+attendanceRecords.length+" attendance survey records.");
+   toast("Attendance survey imported.");
+  }catch(error){
+   toast("Attendance CSV could not be read.");
+  }
+ };
+ reader.readAsText(file);
+}
+
+/* ==========================================================
+   TEMPLATES
+   ========================================================== */
+
+function downloadFile(name,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
+}
+function downloadPopulationTemplate(){
+ const content="longitude,latitude,population\n-16.6500,13.2800,250\n-16.6400,13.2900,180\n";
+ downloadFile("Gambia_Population_Grid_Template.csv",content,"text/csv");
+}
+function downloadAttendanceTemplate(){
+ const content="mosque_name,daily_attendance,friday_attendance,survey_date,locality\nExample Mosque,120,450,2026-12-24,Brikama\n";
+ downloadFile("Gambia_Mosque_Attendance_Template.csv",content,"text/csv");
+}
+
+/* ==========================================================
+   EXPORTS
+   ========================================================== */
+
+function csvString(rows,fields){
+ const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ return [fields.map(q).join(","),...rows.map(r=>fields.map(f=>q(r[f])).join(","))].join("\n");
+}
+
+function exportMosquesCSV(){
+ if(!filteredMosques.length){toast("No mosque records to export.");return;}
+ const fields=["id","name","locality","longitude","latitude","category","religion","denomination","operator","capacity","wheelchair","openingHours","address","osmType","osmId"];
+ downloadFile("SILKYSINGZ_Gambia_Mosques.csv",csvString(filteredMosques,fields),"text/csv");
+}
+
+function exportMosquesGeoJSON(){
+ if(!filteredMosques.length){toast("No mosque records to export.");return;}
+
+ const geo={
+  type:"FeatureCollection",
+  name:"SILKYSINGZ_Gambia_Mosque_Locations",
+  features:filteredMosques.map(m=>({
+   type:"Feature",
+   geometry:{type:"Point",coordinates:[m.longitude,m.latitude]},
+   properties:{
+    id:m.id,name:m.name,locality:m.locality,category:m.category,
+    religion:m.religion,denomination:m.denomination,
+    capacity:m.capacity,osmType:m.osmType,osmId:m.osmId
+   }
+  }))
+ };
+ downloadFile("SILKYSINGZ_Gambia_Mosques.geojson",JSON.stringify(geo,null,2),"application/geo+json");
+}
+
+function exportAccessCSV(){
+ if(!populationCells.length||!accessResults.length){
+  toast("Import population cells and calculate access first.");return;
+ }
+ const fields=["distance","population","share"];
+ downloadFile("SILKYSINGZ_Gambia_Mosque_Access.csv",csvString(accessResults,fields),"text/csv");
+}
+
+function exportAttendanceCSV(){
+ if(!attendanceRecords.length){toast("No attendance survey data to export.");return;}
+ const fields=["mosque_name","daily_attendance","friday_attendance","survey_date","locality"];
+ downloadFile("SILKYSINGZ_Gambia_Mosque_Attendance.csv",csvString(attendanceRecords,fields),"text/csv");
+}
+
+/* ==========================================================
+   UI
+   ========================================================== */
+
+function openAbout(){$("aboutModal").style.display="flex";}
+function closeAbout(){$("aboutModal").style.display="none";}
+
+function initialise(){
+ renderAccessChart();
+ updateDashboard();
+ renderRegister();
+ resetMap();
+ setStatus("Ready · waiting for OSM data");
+ log("Application initialised.");
+ log("Country: The Gambia (ISO code GM).");
+ log("Source: OpenStreetMap Overpass API.");
+ log("Population and attendance indicators remain blank until their respective datasets are imported.");
+}
+
+initialise();
+</script>
+</body>
+</html>

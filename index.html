@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ansu Singhateh | The Gambia Mosque & Islamic Facilities Intelligence</title>
+<title>SILKYSINGZ GEOAI | Gambia Mosque & Islamic Facilities Intelligence</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -24,7 +24,6 @@
   --gold:#d5ad62;
   --gold2:#f0d69a;
   --cream:#f5f0e4;
-  --paper:#fffdf7;
   --muted:#aab9ae;
   --red:#ce1126;
   --blue:#0c1c8c;
@@ -50,8 +49,6 @@ body{
   flex-direction:column;
 }
 
-/* HEADER */
-
 header{
   flex:0 0 auto;
   min-height:88px;
@@ -60,9 +57,7 @@ header{
   align-items:center;
   justify-content:space-between;
   gap:18px;
-  background:
-    linear-gradient(110deg,rgba(16,44,37,.98),rgba(24,60,49,.97)),
-    repeating-linear-gradient(45deg,transparent 0 12px,rgba(213,173,98,.05) 12px 13px);
+  background:linear-gradient(110deg,#102c25,#183c31);
   border-bottom:2px solid var(--gold);
   position:relative;
   z-index:1000;
@@ -87,7 +82,6 @@ header{
   color:var(--gold2);
   font-size:27px;
   background:rgba(213,173,98,.08);
-  box-shadow:inset 0 0 0 4px rgba(213,173,98,.06);
 }
 
 .brand h1{
@@ -119,7 +113,6 @@ header{
   width:64px;
   height:35px;
   border:1px solid rgba(255,255,255,.45);
-  box-shadow:0 2px 8px #0005;
 }
 
 .flag .r{height:11px;background:#ce1126}
@@ -141,8 +134,6 @@ header{
   color:#d8e1d8;
   font-size:9px;
 }
-
-/* QURANIC STRIP */
 
 .quran-strip{
   flex:0 0 auto;
@@ -177,7 +168,7 @@ header{
   overflow:hidden;
 }
 
-/* LEFT AND RIGHT SCROLL INDEPENDENTLY */
+/* INDEPENDENT VERTICAL SCROLLING */
 
 .panel{
   min-width:0;
@@ -192,28 +183,17 @@ header{
   padding:13px;
 }
 
-.left-panel{
-  border-right:1px solid var(--line);
-}
+.left-panel{border-right:1px solid var(--line)}
+.right-panel{border-left:1px solid var(--line)}
 
-.right-panel{
-  border-left:1px solid var(--line);
-}
-
-.panel::-webkit-scrollbar{
-  width:8px;
-}
-
-.panel::-webkit-scrollbar-track{
-  background:var(--forest2);
-}
-
+.panel::-webkit-scrollbar{width:8px}
+.panel::-webkit-scrollbar-track{background:var(--forest2)}
 .panel::-webkit-scrollbar-thumb{
   background:var(--gold);
   border-radius:10px;
 }
 
-/* MAP CENTRE - NO PANEL SCROLL */
+/* FIXED MAP - NO PANEL SCROLL */
 
 .map-panel{
   position:relative;
@@ -274,7 +254,7 @@ header{
   pointer-events:none;
 }
 
-/* PANEL CONTENT */
+/* PANELS */
 
 .section{
   margin-bottom:13px;
@@ -328,9 +308,7 @@ input,select,button{
   outline:none;
 }
 
-input:focus,select:focus{
-  border-color:var(--gold);
-}
+input:focus,select:focus{border-color:var(--gold)}
 
 input[type="checkbox"]{
   width:14px;
@@ -359,14 +337,7 @@ button.primary{
   color:#152c23;
 }
 
-button.secondary{
-  background:#244b3d;
-}
-
-button.danger{
-  border-color:#c45d60;
-  color:#ffd9d9;
-}
+button.secondary{background:#244b3d}
 
 .btn-grid{
   display:grid;
@@ -375,9 +346,7 @@ button.danger{
   margin-top:9px;
 }
 
-.btn-grid button{
-  min-height:35px;
-}
+.btn-grid button{min-height:35px}
 
 .checkline{
   display:flex;
@@ -414,8 +383,6 @@ button.danger{
 .status.good{border-left:3px solid #66b887}
 .status.warn{border-left:3px solid var(--gold)}
 .status.bad{border-left:3px solid #e16b6b}
-
-/* KPIS */
 
 .kpi-grid{
   display:grid;
@@ -466,9 +433,7 @@ button.danger{
   overflow-wrap:anywhere;
 }
 
-.profile strong{
-  color:var(--gold2);
-}
+.profile strong{color:var(--gold2)}
 
 .legend-item{
   display:flex;
@@ -518,24 +483,18 @@ footer{
 
 footer strong{color:var(--gold2)}
 
-.leaflet-popup-content-wrapper{
-  border-radius:7px;
-}
-
+.leaflet-popup-content-wrapper{border-radius:7px}
 .popup-title{
   color:#183c31;
   font-weight:800;
   font-size:13px;
   margin-bottom:5px;
 }
-
 .popup-body{
   color:#263b30;
   font-size:11px;
   line-height:1.6;
 }
-
-/* RESPONSIVE: KEEP THREE COLUMNS WHEN SPACE ALLOWS */
 
 @media(max-width:900px){
   header{min-height:75px;padding:8px 12px}
@@ -563,7 +522,6 @@ footer strong{color:var(--gold2)}
   .btn-grid{grid-template-columns:1fr}
   footer{font-size:8px}
 }
-
 </style>
 </head>
 
@@ -602,545 +560,453 @@ footer strong{color:var(--gold2)}
 
 <main class="workspace">
 
-  <!-- LEFT: CONTROLS - VERTICAL SCROLL ONLY -->
-  <aside class="panel left-panel">
+<!-- LEFT PANEL -->
 
-    <div class="section">
-      <div class="section-title">
-        01 | DATA SOURCES
-        <small>Online + local</small>
-      </div>
+<aside class="panel left-panel">
 
-      <div class="status warn" id="sourceStatus">
-        Initialising online data sources...
-      </div>
+  <div class="section">
+    <div class="section-title">01 | DATA SOURCES <small>Online + local</small></div>
 
-      <label>Mosque GeoJSON upload</label>
-      <input type="file" id="mosqueUpload" accept=".geojson,.json,application/geo+json,application/json">
+    <div class="status warn" id="sourceStatus">Initialising online data sources...</div>
 
-      <label>Enumeration Areas GeoJSON upload</label>
-      <input type="file" id="eaUpload" accept=".geojson,.json,application/geo+json,application/json">
+    <label>Mosque GeoJSON upload</label>
+    <input type="file" id="mosqueUpload" accept=".geojson,.json">
 
-      <div class="btn-grid">
-        <button class="primary" id="reloadOnline">Reload GitHub</button>
-        <button class="secondary" id="fitAll">Zoom to data</button>
-      </div>
+    <label>Enumeration Areas GeoJSON upload</label>
+    <input type="file" id="eaUpload" accept=".geojson,.json">
 
-      <p class="small-note">
-        Online GitHub data and uploaded files are combined. Uploaded EA records
-        take priority when matching EA identifiers are found.
-      </p>
+    <div class="btn-grid">
+      <button class="primary" id="reloadOnline">Reload GitHub</button>
+      <button class="secondary" id="fitAll">Zoom to data</button>
     </div>
 
-    <div class="section">
-      <div class="section-title">02 | GEOGRAPHICAL FILTERS</div>
+    <p class="small-note">
+      Online GitHub data and uploaded files are combined.
+      Uploaded EA records take priority when matching EA identifiers are found.
+    </p>
+  </div>
 
-      <label>Local Government Area</label>
-      <select id="lgaSelect">
-        <option value="">All LGAs</option>
-      </select>
+  <div class="section">
+    <div class="section-title">02 | GEOGRAPHICAL FILTERS</div>
 
-      <label>District</label>
-      <select id="districtSelect">
-        <option value="">All districts</option>
-      </select>
+    <label>Local Government Area</label>
+    <select id="lgaSelect">
+      <option value="">All LGAs</option>
+    </select>
 
-      <label>Ward</label>
-      <select id="wardSelect">
-        <option value="">All wards</option>
-      </select>
+    <label>District</label>
+    <select id="districtSelect">
+      <option value="">All districts</option>
+    </select>
 
-      <label>Facility search</label>
-      <input id="facilitySearch" type="search" placeholder="Search facility or locality...">
+    <label>Ward</label>
+    <select id="wardSelect">
+      <option value="">All wards</option>
+    </select>
 
-      <label>Population attribute</label>
-      <select id="populationField">
-        <option value="enum_pop">Enumeration population</option>
-        <option value="map_pop">Mapping population</option>
-        <option value="ls_pop">Listing population</option>
-        <option value="Census_pop_23">Census population 2023</option>
-      </select>
-
-      <button class="primary" id="applyFilters" style="margin-top:12px">Apply filters</button>
-      <button class="secondary" id="clearFilters" style="margin-top:7px">Clear filters</button>
+    <div class="status" id="selectionStatus" style="margin-top:9px">
+      All geographical areas selected.
     </div>
 
-    <div class="section">
-      <div class="section-title">03 | MAP LAYERS</div>
+    <label>Facility search</label>
+    <input id="facilitySearch" type="search" placeholder="Search facility or locality...">
 
-      <div class="checkline">
-        <input type="checkbox" id="showEAs" checked>
-        <label for="showEAs">Enumeration Area boundaries</label>
-      </div>
+    <label>Population attribute</label>
+    <select id="populationField">
+      <option value="enum_pop">Enumeration population</option>
+      <option value="map_pop">Mapping population</option>
+      <option value="ls_pop">Listing population</option>
+      <option value="Census_pop_23">Census population 2023</option>
+    </select>
 
-      <div class="checkline">
-        <input type="checkbox" id="showFacilities" checked>
-        <label for="showFacilities">Mosque / prayer facilities</label>
-      </div>
+    <button class="primary" id="applyFilters" style="margin-top:12px">Apply filters</button>
+    <button class="secondary" id="clearFilters" style="margin-top:7px">Clear filters</button>
+  </div>
 
-      <div class="checkline">
-        <input type="checkbox" id="showCatchments">
-        <label for="showCatchments">EA accessibility circles</label>
-      </div>
+  <div class="section">
+    <div class="section-title">03 | MAP LAYERS</div>
 
-      <div class="checkline">
-        <input type="checkbox" id="showUnclassified">
-        <label for="showUnclassified">Show unclassified records</label>
-      </div>
-
-      <div class="checkline">
-        <input type="checkbox" id="showOnlyMosques" checked>
-        <label for="showOnlyMosques">Show mosque-related records only</label>
-      </div>
-
-      <label>EA map theme</label>
-      <select id="eaTheme">
-        <option value="population">Population distribution</option>
-        <option value="access">Nearest mosque distance</option>
-        <option value="facilities">Facility count per EA</option>
-      </select>
-
-      <label>Accessibility distance</label>
-      <select id="accessDistance">
-        <option value="500">500 metres</option>
-        <option value="1000" selected>1 kilometre</option>
-        <option value="2000">2 kilometres</option>
-        <option value="3000">3 kilometres</option>
-        <option value="5000">5 kilometres</option>
-      </select>
-
-      <label>Basemap</label>
-      <select id="basemapSelect">
-        <option value="osm">OpenStreetMap</option>
-        <option value="satellite">Esri Satellite</option>
-        <option value="terrain">Esri Terrain</option>
-        <option value="dark">CARTO Dark</option>
-      </select>
+    <div class="checkline">
+      <input type="checkbox" id="showEAs" checked>
+      <label for="showEAs">Enumeration Area boundaries</label>
     </div>
 
-    <div class="section">
-      <div class="section-title">04 | ANALYSIS OPERATIONS</div>
-
-      <button class="primary" id="runAnalysis">Run EA accessibility analysis</button>
-
-      <div class="btn-grid">
-        <button class="secondary" id="refreshMap">Refresh map</button>
-        <button class="secondary" id="resetMap">Reset map view</button>
-      </div>
-
-      <p class="small-note">
-        Population accessibility is estimated from EA representative points
-        and straight-line distance. It does not measure attendance, actual
-        mosque use, walking routes, or worshippers.
-      </p>
+    <div class="checkline">
+      <input type="checkbox" id="showFacilities" checked>
+      <label for="showFacilities">Mosque / prayer facilities</label>
     </div>
 
-    <div class="section">
-      <div class="section-title">05 | EXPORT DATA</div>
-
-      <button class="secondary" id="exportFacilities">Export facilities CSV</button>
-      <button class="secondary" id="exportAccess" style="margin-top:7px">Export EA access CSV</button>
-      <button class="secondary" id="exportGeoJSON" style="margin-top:7px">Export facilities GeoJSON</button>
+    <div class="checkline">
+      <input type="checkbox" id="showCatchments">
+      <label for="showCatchments">EA accessibility circles</label>
     </div>
 
-  </aside>
-
-  <!-- CENTRE: FIXED MAP - NOT A SCROLLABLE PANEL -->
-  <section class="map-panel">
-    <div id="map"></div>
-
-    <div class="map-overlay">
-      <strong>THE GAMBIA | ISLAMIC FACILITIES</strong>
-      <span>Geospatial distribution · EA accessibility · Community intelligence</span>
+    <div class="checkline">
+      <input type="checkbox" id="showUnclassified">
+      <label for="showUnclassified">Show unclassified records</label>
     </div>
 
-    <div class="map-status" id="mapStatus">Map initialising...</div>
-  </section>
-
-  <!-- RIGHT: ANALYTICS - VERTICAL SCROLL ONLY -->
-  <aside class="panel right-panel">
-
-    <div class="section">
-      <div class="section-title">06 | NATIONAL OVERVIEW</div>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <strong id="kpiRecords">0</strong>
-          <span>All source records</span>
-        </div>
-        <div class="kpi">
-          <strong id="kpiMosques">0</strong>
-          <span>Classified facilities</span>
-        </div>
-        <div class="kpi">
-          <strong id="kpiEAs">0</strong>
-          <span>Enumeration areas</span>
-        </div>
-        <div class="kpi">
-          <strong id="kpiPopulation">0</strong>
-          <span>Selected EA population</span>
-        </div>
-      </div>
+    <div class="checkline">
+      <input type="checkbox" id="showOnlyMosques" checked>
+      <label for="showOnlyMosques">Show mosque-related records only</label>
     </div>
 
-    <div class="section">
-      <div class="section-title">07 | DATA QUALITY</div>
+    <label>EA map theme</label>
+    <select id="eaTheme">
+      <option value="population">Population distribution</option>
+      <option value="access">Nearest mosque distance</option>
+      <option value="facilities">Facility count per EA</option>
+    </select>
 
-      <div class="kpi-grid">
-        <div class="kpi">
-          <strong id="kpiUnclassified">0</strong>
-          <span>Unclassified records</span>
-        </div>
-        <div class="kpi">
-          <strong id="kpiAssigned">0</strong>
-          <span>Facilities assigned to EAs</span>
-        </div>
-      </div>
+    <label>Accessibility distance</label>
+    <select id="accessDistance">
+      <option value="500">500 metres</option>
+      <option value="1000" selected>1 kilometre</option>
+      <option value="2000">2 kilometres</option>
+      <option value="3000">3 kilometres</option>
+      <option value="5000">5 kilometres</option>
+    </select>
 
-      <div class="small-note">
-        The source GeoJSON contains different types of facilities.
-        Records are classified from their available attributes rather than
-        assuming every source point represents a mosque.
-      </div>
+    <label>Basemap</label>
+    <select id="basemapSelect">
+      <option value="osm">OpenStreetMap</option>
+      <option value="satellite">Esri Satellite</option>
+      <option value="terrain">Esri Terrain</option>
+      <option value="dark">CARTO Dark</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="section-title">04 | ANALYSIS OPERATIONS</div>
+
+    <button class="primary" id="runAnalysis">Run EA accessibility analysis</button>
+
+    <div class="btn-grid">
+      <button class="secondary" id="refreshMap">Refresh map</button>
+      <button class="secondary" id="resetMap">Reset map view</button>
     </div>
 
-    <div class="section">
-      <div class="section-title">08 | FACILITIES BY LGA</div>
-      <div class="chart-wrap">
-        <canvas id="lgaChart"></canvas>
-      </div>
+    <p class="small-note">
+      Population accessibility is estimated from EA representative points
+      and straight-line distance. It does not measure attendance, actual
+      mosque use, walking routes, or worshippers.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">05 | EXPORT DATA</div>
+    <button class="secondary" id="exportFacilities">Export facilities CSV</button>
+    <button class="secondary" id="exportAccess" style="margin-top:7px">Export EA access CSV</button>
+    <button class="secondary" id="exportGeoJSON" style="margin-top:7px">Export facilities GeoJSON</button>
+  </div>
+
+</aside>
+
+<!-- CENTRE MAP -->
+
+<section class="map-panel">
+  <div id="map"></div>
+
+  <div class="map-overlay">
+    <strong>THE GAMBIA | ISLAMIC FACILITIES</strong>
+    <span>Geospatial distribution · EA accessibility · Community intelligence</span>
+  </div>
+
+  <div class="map-status" id="mapStatus">Map initialising...</div>
+</section>
+
+<!-- RIGHT PANEL -->
+
+<aside class="panel right-panel">
+
+  <div class="section">
+    <div class="section-title">06 | NATIONAL OVERVIEW</div>
+    <div class="kpi-grid">
+      <div class="kpi"><strong id="kpiRecords">0</strong><span>All source records</span></div>
+      <div class="kpi"><strong id="kpiMosques">0</strong><span>Classified facilities</span></div>
+      <div class="kpi"><strong id="kpiEAs">0</strong><span>Enumeration areas</span></div>
+      <div class="kpi"><strong id="kpiPopulation">0</strong><span>Selected EA population</span></div>
     </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">09 | ACCESSIBILITY PROFILE</div>
-      <div class="chart-wrap">
-        <canvas id="accessChart"></canvas>
-      </div>
+  <div class="section">
+    <div class="section-title">07 | DATA QUALITY</div>
+    <div class="kpi-grid">
+      <div class="kpi"><strong id="kpiUnclassified">0</strong><span>Unclassified records</span></div>
+      <div class="kpi"><strong id="kpiAssigned">0</strong><span>Facilities assigned to EAs</span></div>
     </div>
-
-    <div class="section">
-      <div class="section-title">10 | MAP LEGEND</div>
-
-      <div class="legend-item">
-        <span class="legend-dot" style="background:#d4a747"></span>
-        Mosque / prayer-related facility
-      </div>
-
-      <div class="legend-item">
-        <span class="legend-dot" style="background:#9c6ac4"></span>
-        Other classified source facility
-      </div>
-
-      <div class="legend-item">
-        <span class="legend-dot" style="background:#6e8994"></span>
-        Unclassified source record
-      </div>
-
-      <div class="legend-item">
-        <span class="legend-square" style="background:#d9a441"></span>
-        Higher EA population
-      </div>
-
-      <div class="legend-item">
-        <span class="legend-square" style="background:#4f9d76"></span>
-        Lower EA population
-      </div>
-
-      <div class="legend-item">
-        <span class="legend-square" style="background:#d65b55"></span>
-        Longer distance to nearest facility
-      </div>
-
-      <div class="legend-item">
-        <span class="legend-line"></span>
-        Accessibility radius
-      </div>
+    <div class="small-note">
+      The source GeoJSON contains different types of facilities.
+      Records are classified from their available attributes rather than
+      assuming every source point represents a mosque.
     </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">11 | SELECTED FEATURE</div>
-      <div class="profile" id="featureProfile">
-        Select a mosque or Enumeration Area on the map to view its attributes.
-      </div>
+  <div class="section">
+    <div class="section-title">08 | FACILITIES BY LGA</div>
+    <div class="chart-wrap"><canvas id="lgaChart"></canvas></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">09 | ACCESSIBILITY PROFILE</div>
+    <div class="chart-wrap"><canvas id="accessChart"></canvas></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">10 | MAP LEGEND</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#d4a747"></span>Mosque / prayer-related facility</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#9c6ac4"></span>Other classified source facility</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#6e8994"></span>Unclassified source record</div>
+    <div class="legend-item"><span class="legend-square" style="background:#d9a441"></span>Higher EA population</div>
+    <div class="legend-item"><span class="legend-square" style="background:#4f9d76"></span>Lower EA population</div>
+    <div class="legend-item"><span class="legend-square" style="background:#d65b55"></span>Longer distance to nearest facility</div>
+    <div class="legend-item"><span class="legend-line"></span>Accessibility radius</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">11 | SELECTED FEATURE</div>
+    <div class="profile" id="featureProfile">
+      Select a mosque or Enumeration Area on the map to view its attributes.
     </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">12 | ANALYSIS NOTES</div>
-      <div class="profile">
-        <strong>Spatial method</strong><br>
-        Facility points are assigned to Enumeration Areas using point-in-polygon
-        spatial matching. Source FEACODE values are not assumed to match the EA
-        identifiers.<br><br>
-
-        <strong>Accessibility method</strong><br>
-        EA representative points are compared with mapped facilities using
-        straight-line distance. Each EA population is counted once in the
-        accessibility summary.<br><br>
-
-        <strong>Interpretation</strong><br>
-        This is a geographic screening indicator. It is not a measure of mosque
-        attendance, actual worshippers, service capacity, or walking-network
-        accessibility.
-      </div>
+  <div class="section">
+    <div class="section-title">12 | ANALYSIS NOTES</div>
+    <div class="profile">
+      <strong>Spatial method</strong><br>
+      Facility points are assigned to Enumeration Areas using point-in-polygon
+      spatial matching. Source FEACODE values are not assumed to match the EA identifiers.<br><br>
+      <strong>Accessibility method</strong><br>
+      EA representative points are compared with mapped facilities using
+      straight-line distance. Each EA population is counted once in the accessibility summary.<br><br>
+      <strong>Interpretation</strong><br>
+      This is a geographic screening indicator. It is not a measure of mosque
+      attendance, actual worshippers, service capacity, or walking-network accessibility.
     </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">13 | QURANIC REFERENCE</div>
-      <div class="profile">
-        <div style="font-size:19px;text-align:center;color:#f0d69a;direction:rtl">
-          إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ
-        </div>
-        <p>
-          “The mosques of Allah are only to be maintained by those who believe
-          in Allah and the Last Day...” 
-        </p>
-        <strong>Qur’an, Surah At-Tawbah 9:18</strong>
-        <p class="small-note">
-          Translation excerpt presented for cultural and educational context.
-        </p>
+  <div class="section">
+    <div class="section-title">13 | QURANIC REFERENCE</div>
+    <div class="profile">
+      <div style="font-size:19px;text-align:center;color:#f0d69a;direction:rtl">
+        إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ
       </div>
+      <p>“The mosques of Allah are only to be maintained by those who believe in Allah and the Last Day...”</p>
+      <strong>Qur’an, Surah At-Tawbah 9:18</strong>
+      <p class="small-note">Translation excerpt presented for cultural and educational context.</p>
     </div>
+  </div>
 
-    <div class="section">
-      <div class="section-title">14 | SOURCE STATUS</div>
-      <div class="status" id="analyticsStatus">
-        Waiting for data...
-      </div>
-    </div>
+  <div class="section">
+    <div class="section-title">14 | SOURCE STATUS</div>
+    <div class="status" id="analyticsStatus">Waiting for data...</div>
+  </div>
 
-  </aside>
-
+</aside>
 </main>
 
 <footer>
-  <span><strong>Produced by Ansu Singhateh</strong> | GIS Analyst | GIS-Cartography Unit</span>
-  <span>Gambia Bureau of Statistics · SILKYSINGZ </span>
+  <span><strong>Produced by Ansu Singhateh</strong> | GIS Analyst | GIS / Cartography Unit</span>
+  <span>Gambia Bureau of Statistics · SILKYSINGZ GEOAI</span>
 </footer>
 
 <script>
+"use strict";
+
 /* ============================================================
-   SILKYSINGZ
+   SILKYSINGZ GEOAI
    THE GAMBIA | MOSQUE & ISLAMIC FACILITIES INTELLIGENCE
 
    THREE EQUAL PANELS
    LEFT   : CONTROLS - VERTICAL SCROLL
-   CENTRE : MAP - FIXED, NO PANEL SCROLL
+   CENTRE : FIXED MAP
    RIGHT  : ANALYTICS - VERTICAL SCROLL
 
-   ONLINE GITHUB + LOCAL UPLOAD DATA
+   AUTOMATIC ZOOM:
+   LGA -> DISTRICT -> WARD
    ============================================================ */
 
-"use strict";
+/* DATA SOURCES */
 
-/* ---------------- DATA SOURCES ---------------- */
-
-const URLS = {
-  mosques:
-    "https://raw.githubusercontent.com/silkysingz94-oss/Mosque/main/Mosque.geojson",
-  eas:
-    "https://raw.githubusercontent.com/silkysingz94-oss/Mosque/main/Census_EAs_Geo.json"
+const URLS={
+  mosques:"https://raw.githubusercontent.com/silkysingz94-oss/Mosque/main/Mosque.geojson",
+  eas:"https://raw.githubusercontent.com/silkysingz94-oss/Mosque/main/Census_EAs_Geo.json"
 };
 
-const GAMBIA_CENTER = [13.4432, -15.3101];
+const GAMBIA_CENTER=[13.4432,-15.3101];
 
-let onlineMosques = [];
-let uploadedMosques = [];
-let onlineEAs = [];
-let uploadedEAs = [];
-let osmMosques = [];
+let onlineMosques=[];
+let uploadedMosques=[];
+let onlineEAs=[];
+let uploadedEAs=[];
+let osmMosques=[];
 
-let allFacilities = [];
-let allEAs = [];
-let filteredFacilities = [];
-let filteredEAs = [];
+let allFacilities=[];
+let allEAs=[];
+let filteredFacilities=[];
+let filteredEAs=[];
 
-let accessResults = [];
-let selectedFacility = null;
-let selectedEA = null;
+let accessResults=[];
+let selectedFacility=null;
+let selectedEA=null;
 
-let lgaChart = null;
-let accessChart = null;
+let lgaChart=null;
+let accessChart=null;
 
-let facilityLayer = L.markerClusterGroup({
+let facilityLayer=L.markerClusterGroup({
   showCoverageOnHover:false,
   spiderfyOnMaxZoom:true,
   maxClusterRadius:45
 });
 
-let unclusteredLayer = L.layerGroup();
-let eaLayer = L.geoJSON(null);
-let catchmentLayer = L.layerGroup();
-let highlightLayer = L.layerGroup();
+let eaLayer=L.geoJSON(null);
+let catchmentLayer=L.layerGroup();
+let highlightLayer=L.layerGroup();
 
-let baseLayers = {};
-let currentBaseLayer = null;
+let baseLayers={};
+let currentBaseLayer=null;
 
-/* ---------------- MAP INITIALISATION ---------------- */
+/* MAP INITIALISATION */
 
-const map = L.map("map",{
+const map=L.map("map",{
   center:GAMBIA_CENTER,
   zoom:8,
   zoomControl:true,
   preferCanvas:true
 });
 
-baseLayers.osm = L.tileLayer(
+baseLayers.osm=L.tileLayer(
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
   {maxZoom:19,attribution:"© OpenStreetMap"}
 );
 
-baseLayers.satellite = L.tileLayer(
+baseLayers.satellite=L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {maxZoom:19,attribution:"Tiles © Esri"}
 );
 
-baseLayers.terrain = L.tileLayer(
+baseLayers.terrain=L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
   {maxZoom:15,attribution:"Tiles © Esri"}
 );
 
-baseLayers.dark = L.tileLayer(
-  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",
+baseLayers.dark=L.tileLayer(
+  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
   {maxZoom:19,attribution:"© CARTO"}
 );
 
-currentBaseLayer = baseLayers.osm;
+currentBaseLayer=baseLayers.osm;
 currentBaseLayer.addTo(map);
 
 facilityLayer.addTo(map);
 eaLayer.addTo(map);
 highlightLayer.addTo(map);
 
-document.getElementById("mapStatus").textContent =
-  "Map ready | The Gambia";
+$("mapStatus").textContent="Map ready | The Gambia";
 
-/* ---------------- UTILITIES ---------------- */
+/* HELPERS */
 
-const $ = id => document.getElementById(id);
+function $(id){return document.getElementById(id)}
 
 function numberFormat(value){
-  const n = Number(value);
-  return Number.isFinite(n) ? Math.round(n).toLocaleString() : "0";
+  const n=Number(value);
+  return Number.isFinite(n)?Math.round(n).toLocaleString():"0";
 }
 
 function safeText(value){
-  if(value === null || value === undefined || value === "") return "Not recorded";
-  return String(value);
+  return value===null||value===undefined||value===""?"Not recorded":String(value);
 }
 
 function normalizeText(value){
-  return String(value ?? "").trim().toLowerCase();
+  return String(value??"").trim().toLowerCase();
 }
 
-function getProperty(feature, names){
-  const p = feature?.properties || {};
+function getProperty(feature,names){
+  const p=feature?.properties||{};
   for(const name of names){
-    if(p[name] !== undefined && p[name] !== null && p[name] !== ""){
+    if(p[name]!==undefined&&p[name]!==null&&p[name]!==""){
       return p[name];
     }
   }
   return "";
 }
 
-function getCoordinates(feature){
-  return feature?.geometry?.coordinates;
-}
-
 function updateStatus(message,kind="good"){
-  const el = $("sourceStatus");
-  el.textContent = message;
-  el.className = "status " + kind;
+  const el=$("sourceStatus");
+  el.textContent=message;
+  el.className="status "+kind;
 }
 
 function updateMapStatus(message){
-  $("mapStatus").textContent = message;
+  $("mapStatus").textContent=message;
 }
 
-/* ---------------- GEOJSON NORMALISATION ---------------- */
+/* COORDINATE CONVERSION */
 
 proj4.defs(
   "EPSG:32628",
   "+proj=utm +zone=28 +datum=WGS84 +units=m +no_defs +type=crs"
 );
 
-function cloneFeature(feature){
-  return JSON.parse(JSON.stringify(feature));
-}
-
 function normalizeMosqueFeature(feature,source){
-  if(!feature || !feature.geometry || !feature.geometry.coordinates){
-    return null;
-  }
+  if(!feature?.geometry?.coordinates)return null;
 
-  const f = cloneFeature(feature);
-  const c = getCoordinates(f);
+  const f=JSON.parse(JSON.stringify(feature));
+  const c=f.geometry.coordinates;
 
-  if(!Array.isArray(c) || c.length < 2) return null;
+  if(!Array.isArray(c)||c.length<2)return null;
 
-  let lon = Number(c[0]);
-  let lat = Number(c[1]);
+  let lon=Number(c[0]);
+  let lat=Number(c[1]);
 
-  if(!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
+  if(!Number.isFinite(lon)||!Number.isFinite(lat))return null;
 
-  // Projected coordinates in the source Mosque GeoJSON are UTM 28N.
-  if(Math.abs(lon) > 180 || Math.abs(lat) > 90){
+  if(Math.abs(lon)>180||Math.abs(lat)>90){
     try{
-      const transformed = proj4("EPSG:32628","EPSG:4326",[lon,lat]);
-      lon = transformed[0];
-      lat = transformed[1];
-    }catch(error){
-      console.warn("Coordinate conversion failed",error);
+      const xy=proj4("EPSG:32628","EPSG:4326",[lon,lat]);
+      lon=xy[0];
+      lat=xy[1];
+    }catch(e){
+      console.warn("Coordinate conversion error",e);
       return null;
     }
   }
 
-  if(Math.abs(lon) > 180 || Math.abs(lat) > 90) return null;
+  if(Math.abs(lon)>180||Math.abs(lat)>90)return null;
 
-  f.geometry = {
-    type:"Point",
-    coordinates:[lon,lat]
-  };
-
-  f.properties = f.properties || {};
-  f.properties._source = source;
+  f.geometry={type:"Point",coordinates:[lon,lat]};
+  f.properties=f.properties||{};
+  f.properties._source=source;
 
   return f;
 }
 
 function normalizeEAFeature(feature,source){
-  if(!feature || !feature.geometry) return null;
+  if(!feature?.geometry)return null;
 
-  const f = cloneFeature(feature);
-  f.properties = f.properties || {};
-  f.properties._source = source;
+  const f=JSON.parse(JSON.stringify(feature));
+  f.properties=f.properties||{};
+  f.properties._source=source;
 
   return f;
 }
 
 function getFeatureCollection(data){
-  if(data?.type === "FeatureCollection" && Array.isArray(data.features)){
+  if(data?.type==="FeatureCollection"&&Array.isArray(data.features)){
     return data.features;
   }
+  if(data?.type==="Feature")return [data];
+  if(Array.isArray(data))return data;
 
-  if(data?.type === "Feature"){
-    return [data];
-  }
-
-  if(Array.isArray(data)){
-    return data;
-  }
-
-  throw new Error("Invalid GeoJSON. Expected a FeatureCollection.");
+  throw new Error("Invalid GeoJSON FeatureCollection.");
 }
 
-/* ---------------- DEDUPLICATION ---------------- */
+/* DEDUPLICATION */
 
 function facilityKey(feature){
-  const c = feature.geometry.coordinates;
-  const p = feature.properties || {};
-
-  const name = normalizeText(getProperty(feature,["fname","name","facility","fouse"]));
-  const area = normalizeText(getProperty(feature,["areaname","locality","compddress"]));
+  const c=feature.geometry.coordinates;
+  const name=normalizeText(getProperty(feature,["fname","name","facility","fouse"]));
+  const area=normalizeText(getProperty(feature,["areaname","locality","compddress"]));
 
   return [
     Number(c[0]).toFixed(5),
@@ -1151,20 +1017,20 @@ function facilityKey(feature){
 }
 
 function deduplicateFacilities(features){
-  const seen = new Map();
+  const seen=new Map();
 
   for(const f of features){
-    const key = facilityKey(f);
+    const key=facilityKey(f);
 
     if(!seen.has(key)){
       seen.set(key,f);
     }else{
-      const existing = seen.get(key);
-      existing.properties = {
+      const existing=seen.get(key);
+      existing.properties={
         ...f.properties,
         ...existing.properties,
         _sources:[...new Set([
-          ...(existing.properties._sources || [existing.properties._source]),
+          ...(existing.properties._sources||[existing.properties._source]),
           f.properties._source
         ].filter(Boolean))]
       };
@@ -1177,115 +1043,103 @@ function deduplicateFacilities(features){
 function eaKey(feature){
   return String(getProperty(feature,[
     "feacode","FEACODE","ea_code","EA_code","eaname"
-  ]) || "").trim();
+  ])||"").trim();
 }
 
 function mergeEAs(online,uploaded){
-  const map = new Map();
+  const result=new Map();
 
   for(const f of online){
-    const key = eaKey(f) || JSON.stringify(f.geometry).slice(0,100);
-    map.set(key,f);
+    const key=eaKey(f)||JSON.stringify(f.geometry).slice(0,100);
+    result.set(key,f);
   }
 
-  // Uploaded data takes priority for a matching EA identifier.
   for(const f of uploaded){
-    const key = eaKey(f) || JSON.stringify(f.geometry).slice(0,100);
-    map.set(key,f);
+    const key=eaKey(f)||JSON.stringify(f.geometry).slice(0,100);
+    result.set(key,f);
   }
 
-  return [...map.values()];
+  return [...result.values()];
 }
 
-/* ---------------- FACILITY CLASSIFICATION ---------------- */
+/* FACILITY CLASSIFICATION */
 
 function classifyFacility(feature){
-  const values = [
+  const values=[
     getProperty(feature,["fouse"]),
     getProperty(feature,["fmuse"]),
     getProperty(feature,["fname"]),
     getProperty(feature,["facility","name","amenity","type","category"])
   ];
 
-  const text = normalizeText(values.join(" "));
+  const text=normalizeText(values.join(" "));
 
-  if(
-    /\bmosque\b|\bmasjid\b|\bmusalla\b|\bmusallah\b|\bprayer room\b|\bprayer hall\b/.test(text)
-  ){
+  if(/\bmosque\b|\bmasjid\b|\bmusalla\b|\bmusallah\b|\bprayer room\b|\bprayer hall\b/.test(text)){
     return "mosque";
   }
 
-  if(
-    /\bschool\b|\bshop\b|\boffice\b|\bhospital\b|\bclinic\b|\bmarket\b|\bchurch\b/.test(text)
-  ){
+  if(/\bschool\b|\bshop\b|\boffice\b|\bhospital\b|\bclinic\b|\bmarket\b|\bchurch\b/.test(text)){
     return "other";
   }
 
   return "unknown";
 }
 
+/* REBUILD DATA */
+
 function rebuildData(){
-  allFacilities = deduplicateFacilities([
+  allFacilities=deduplicateFacilities([
     ...onlineMosques,
     ...uploadedMosques,
     ...osmMosques
   ]);
 
-  allEAs = mergeEAs(onlineEAs,uploadedEAs);
+  allEAs=mergeEAs(onlineEAs,uploadedEAs);
 
   allFacilities.forEach(f=>{
-    f.properties._class = classifyFacility(f);
+    f.properties._class=classifyFacility(f);
   });
 
   assignFacilitiesToEAs();
-
   populateSelectors();
-  applyFilters();
+  applyFilters(false);
   updateKPIs();
   updateCharts();
 }
 
-/* ---------------- ONLINE DATA LOADING ---------------- */
+/* LOAD ONLINE DATA */
 
 async function fetchGeoJSON(url){
-  const response = await fetch(url,{
-    cache:"no-store"
-  });
-
-  if(!response.ok){
-    throw new Error("HTTP " + response.status);
-  }
-
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
   return response.json();
 }
 
 async function loadOnlineData(){
   updateStatus("Downloading online GitHub datasets...","warn");
 
-  const results = await Promise.allSettled([
+  const results=await Promise.allSettled([
     fetchGeoJSON(URLS.mosques),
     fetchGeoJSON(URLS.eas)
   ]);
 
-  let messages = [];
+  const messages=[];
 
-  if(results[0].status === "fulfilled"){
-    onlineMosques = getFeatureCollection(results[0].value)
+  if(results[0].status==="fulfilled"){
+    onlineMosques=getFeatureCollection(results[0].value)
       .map(f=>normalizeMosqueFeature(f,"GitHub online"))
       .filter(Boolean);
-
-    messages.push("Mosque records: " + onlineMosques.length);
+    messages.push("Mosque records: "+onlineMosques.length);
   }else{
     messages.push("Mosque online source unavailable");
     console.warn(results[0].reason);
   }
 
-  if(results[1].status === "fulfilled"){
-    onlineEAs = getFeatureCollection(results[1].value)
+  if(results[1].status==="fulfilled"){
+    onlineEAs=getFeatureCollection(results[1].value)
       .map(f=>normalizeEAFeature(f,"GitHub online"))
       .filter(Boolean);
-
-    messages.push("EA records: " + onlineEAs.length);
+    messages.push("EA records: "+onlineEAs.length);
   }else{
     messages.push("EA online source unavailable");
     console.warn(results[1].reason);
@@ -1293,153 +1147,141 @@ async function loadOnlineData(){
 
   rebuildData();
 
-  const success =
-    results.some(r=>r.status === "fulfilled");
+  const success=results.some(r=>r.status==="fulfilled");
 
   updateStatus(
-    messages.join(" | ") +
-    (uploadedMosques.length || uploadedEAs.length
-      ? " | Local uploads retained"
-      : ""),
-    success ? "good" : "warn"
+    messages.join(" | ")+
+    (uploadedMosques.length||uploadedEAs.length?" | Local uploads retained":""),
+    success?"good":"warn"
   );
 
-  updateMapStatus("Data loaded | " + allFacilities.length + " source points");
+  updateMapStatus("Data loaded | "+allFacilities.length+" source points");
 }
 
-/* ---------------- LOCAL UPLOADS ---------------- */
+/* UPLOAD LOCAL DATA */
 
 $("mosqueUpload").addEventListener("change",async event=>{
-  const file = event.target.files?.[0];
-  if(!file) return;
+  const file=event.target.files?.[0];
+  if(!file)return;
 
   try{
-    const data = JSON.parse(await file.text());
+    const data=JSON.parse(await file.text());
 
-    uploadedMosques = getFeatureCollection(data)
+    uploadedMosques=getFeatureCollection(data)
       .map(f=>normalizeMosqueFeature(f,"Uploaded local file"))
       .filter(Boolean);
 
     rebuildData();
 
     updateStatus(
-      "Uploaded mosque file loaded: " +
-      uploadedMosques.length +
-      " records. Online records retained.",
-      "good"
+      "Uploaded mosque file loaded: "+uploadedMosques.length+
+      " records. Online records retained.","good"
     );
   }catch(error){
-    updateStatus("Mosque upload failed: " + error.message,"bad");
+    updateStatus("Mosque upload failed: "+error.message,"bad");
   }
 });
 
 $("eaUpload").addEventListener("change",async event=>{
-  const file = event.target.files?.[0];
-  if(!file) return;
+  const file=event.target.files?.[0];
+  if(!file)return;
 
   try{
-    const data = JSON.parse(await file.text());
+    const data=JSON.parse(await file.text());
 
-    uploadedEAs = getFeatureCollection(data)
+    uploadedEAs=getFeatureCollection(data)
       .map(f=>normalizeEAFeature(f,"Uploaded local file"))
       .filter(Boolean);
 
     rebuildData();
 
     updateStatus(
-      "Uploaded EA file loaded: " +
-      uploadedEAs.length +
-      " records. Online records retained.",
-      "good"
+      "Uploaded EA file loaded: "+uploadedEAs.length+
+      " records. Online records retained.","good"
     );
   }catch(error){
-    updateStatus("EA upload failed: " + error.message,"bad");
+    updateStatus("EA upload failed: "+error.message,"bad");
   }
 });
 
 $("reloadOnline").addEventListener("click",loadOnlineData);
 
-/* ---------------- SPATIAL EA ASSIGNMENT ---------------- */
-
-function pointInEA(point,ea){
-  try{
-    const polygon = ea.geometry;
-    if(!polygon) return false;
-
-    return turf.booleanPointInPolygon(point,ea);
-  }catch(error){
-    return false;
-  }
-}
+/* SPATIAL EA ASSIGNMENT */
 
 function assignFacilitiesToEAs(){
-  if(!allEAs.length || !allFacilities.length) return;
+  if(!allEAs.length||!allFacilities.length)return;
 
   allFacilities.forEach(f=>{
-    f.properties._eaName = "";
-    f.properties._eaCode = "";
-    f.properties._lga = "";
-    f.properties._district = "";
-    f.properties._ward = "";
+    f.properties._eaName="";
+    f.properties._eaCode="";
+    f.properties._lga="";
+    f.properties._district="";
+    f.properties._ward="";
 
-    const point = turf.point(f.geometry.coordinates);
+    const point=turf.point(f.geometry.coordinates);
 
     for(const ea of allEAs){
-      if(!ea.geometry) continue;
+      if(!ea.geometry)continue;
 
-      if(pointInEA(point,ea)){
-        f.properties._eaName = getProperty(ea,["eaname","feacode","FEACODE"]);
-        f.properties._eaCode = eaKey(ea);
-        f.properties._lga = getProperty(ea,["lganame","LGA","lga"]);
-        f.properties._district = getProperty(ea,["distname","district"]);
-        f.properties._ward = getProperty(ea,["wardname","ward"]);
-        break;
-      }
+      try{
+        if(turf.booleanPointInPolygon(point,ea)){
+          f.properties._eaName=getProperty(ea,["eaname","feacode","FEACODE"]);
+          f.properties._eaCode=eaKey(ea);
+          f.properties._lga=getProperty(ea,["lganame","LGA","lga"]);
+          f.properties._district=getProperty(ea,["distname","district"]);
+          f.properties._ward=getProperty(ea,["wardname","ward"]);
+          break;
+        }
+      }catch(error){}
     }
   });
 }
 
-/* ---------------- FILTER SELECTORS ---------------- */
+/* SELECTOR HELPERS */
 
 function uniqueSorted(values){
-  return [...new Set(values.filter(v=>v !== "" && v !== null && v !== undefined))]
+  return [...new Set(values.filter(v=>v!==""&&v!==null&&v!==undefined))]
     .map(String)
     .sort((a,b)=>a.localeCompare(b));
 }
 
 function fillSelect(select,values,defaultText){
-  const previous = select.value;
+  const previous=select.value;
 
-  select.innerHTML = "";
+  select.innerHTML="";
 
-  const option = document.createElement("option");
-  option.value = "";
-  option.textContent = defaultText;
+  const option=document.createElement("option");
+  option.value="";
+  option.textContent=defaultText;
   select.appendChild(option);
 
   uniqueSorted(values).forEach(value=>{
-    const op = document.createElement("option");
-    op.value = value;
-    op.textContent = value;
+    const op=document.createElement("option");
+    op.value=value;
+    op.textContent=value;
     select.appendChild(op);
   });
 
   if([...select.options].some(o=>o.value===previous)){
-    select.value = previous;
+    select.value=previous;
   }
 }
 
 function populateSelectors(){
-  const lgas = allEAs.map(e=>getProperty(e,["lganame","LGA","lga"]));
-  fillSelect($("lgaSelect"),lgas,"All LGAs");
+  fillSelect(
+    $("lgaSelect"),
+    allEAs.map(e=>getProperty(e,["lganame","LGA","lga"])),
+    "All LGAs"
+  );
+
   updateDistrictOptions();
 }
 
 function updateDistrictOptions(){
-  const lga = $("lgaSelect").value;
+  const lga=$("lgaSelect").value;
 
-  const relevant = allEAs.filter(e=>
-    !lga || getProperty(e,["lganame","LGA","lga"]) === lga
+  const relevant=allEAs.filter(e=>
+    !lga||getProperty(e,["lganame","LGA","lga"])===lga
   );
 
   fillSelect(
@@ -1452,12 +1294,12 @@ function updateDistrictOptions(){
 }
 
 function updateWardOptions(){
-  const lga = $("lgaSelect").value;
-  const district = $("districtSelect").value;
+  const lga=$("lgaSelect").value;
+  const district=$("districtSelect").value;
 
-  const relevant = allEAs.filter(e=>
-    (!lga || getProperty(e,["lganame","LGA","lga"])===lga) &&
-    (!district || getProperty(e,["distname","district"])===district)
+  const relevant=allEAs.filter(e=>
+    (!lga||getProperty(e,["lganame","LGA","lga"])===lga)&&
+    (!district||getProperty(e,["distname","district"])===district)
   );
 
   fillSelect(
@@ -1467,42 +1309,145 @@ function updateWardOptions(){
   );
 }
 
-$("lgaSelect").addEventListener("change",updateDistrictOptions);
-$("districtSelect").addEventListener("change",updateWardOptions);
+/* ============================================================
+   AUTOMATIC ZOOM TO SELECTED GEOGRAPHICAL AREA
 
-/* ---------------- APPLY FILTERS ---------------- */
+   This function uses the actual EA polygon boundaries.
+   It does not zoom to facility points or an approximate centre.
 
-function applyFilters(){
-  const lga = $("lgaSelect").value;
-  const district = $("districtSelect").value;
-  const ward = $("wardSelect").value;
-  const search = normalizeText($("facilitySearch").value);
+   LGA      : wider extent
+   DISTRICT : closer extent
+   WARD     : closer extent
+   ============================================================ */
 
-  filteredEAs = allEAs.filter(e=>{
-    const p = e.properties || {};
+function zoomToSelectedArea(){
+  if(!allEAs.length)return;
 
-    return (!lga || getProperty(e,["lganame","LGA","lga"])===lga) &&
-      (!district || getProperty(e,["distname","district"])===district) &&
-      (!ward || getProperty(e,["wardname","ward"])===ward);
+  const lga=$("lgaSelect").value;
+  const district=$("districtSelect").value;
+  const ward=$("wardSelect").value;
+
+  const selected=allEAs.filter(e=>{
+    const p=e.properties||{};
+
+    const eaLGA=getProperty(e,["lganame","LGA","lga"]);
+    const eaDistrict=getProperty(e,["distname","district"]);
+    const eaWard=getProperty(e,["wardname","ward"]);
+
+    return (!lga||eaLGA===lga)&&
+           (!district||eaDistrict===district)&&
+           (!ward||eaWard===ward);
   });
 
-  const showUnknown = $("showUnclassified").checked;
-  const onlyMosques = $("showOnlyMosques").checked;
+  if(!selected.length){
+    $("selectionStatus").textContent="No matching boundary geometry found.";
+    return;
+  }
 
-  filteredFacilities = allFacilities.filter(f=>{
-    const p = f.properties || {};
+  const selectedGeoJSON={
+    type:"FeatureCollection",
+    features:selected
+  };
 
-    const areaMatch =
-      (!lga || p._lga===lga) &&
-      (!district || p._district===district) &&
-      (!ward || p._ward===ward);
+  const bounds=L.geoJSON(selectedGeoJSON).getBounds();
 
-    const classificationMatch =
-      onlyMosques
-        ? p._class==="mosque"
-        : (p._class!=="unknown" || showUnknown);
+  if(!bounds.isValid()){
+    $("selectionStatus").textContent="Selected area has no valid map boundary.";
+    return;
+  }
 
-    const text = normalizeText([
+  // Keep zoom levels appropriate to the selected administrative level.
+  let maxZoom=9;
+  let areaName="The Gambia";
+
+  if(lga){
+    maxZoom=10;
+    areaName=lga;
+  }
+
+  if(district){
+    maxZoom=12;
+    areaName=district;
+  }
+
+  if(ward){
+    maxZoom=14;
+    areaName=ward;
+  }
+
+  if(bounds.getNorthEast().equals(bounds.getSouthWest())){
+    map.setView(bounds.getCenter(),maxZoom);
+  }else{
+    map.fitBounds(bounds,{
+      padding:[28,28],
+      maxZoom:maxZoom,
+      animate:true,
+      duration:0.8
+    });
+  }
+
+  $("selectionStatus").textContent=
+    "Selected area: "+areaName+
+    " | "+numberFormat(selected.length)+" EAs";
+
+  updateMapStatus(
+    "Zoomed to "+areaName+
+    " | "+selected.length+" Enumeration Areas"
+  );
+}
+
+/* FILTER SELECTOR EVENTS */
+
+$("lgaSelect").addEventListener("change",()=>{
+  updateDistrictOptions();
+  $("districtSelect").value="";
+  updateWardOptions();
+  $("wardSelect").value="";
+
+  applyFilters(true);
+});
+
+$("districtSelect").addEventListener("change",()=>{
+  updateWardOptions();
+  $("wardSelect").value="";
+
+  applyFilters(true);
+});
+
+$("wardSelect").addEventListener("change",()=>{
+  applyFilters(true);
+});
+
+/* FILTERING */
+
+function applyFilters(zoomSelected=false){
+  const lga=$("lgaSelect").value;
+  const district=$("districtSelect").value;
+  const ward=$("wardSelect").value;
+  const search=normalizeText($("facilitySearch").value);
+
+  filteredEAs=allEAs.filter(e=>
+    (!lga||getProperty(e,["lganame","LGA","lga"])===lga)&&
+    (!district||getProperty(e,["distname","district"])===district)&&
+    (!ward||getProperty(e,["wardname","ward"])===ward)
+  );
+
+  const showUnknown=$("showUnclassified").checked;
+  const onlyMosques=$("showOnlyMosques").checked;
+
+  filteredFacilities=allFacilities.filter(f=>{
+    const p=f.properties||{};
+
+    const areaMatch=
+      (!lga||p._lga===lga)&&
+      (!district||p._district===district)&&
+      (!ward||p._ward===ward);
+
+    const classificationMatch=onlyMosques
+      ?p._class==="mosque"
+      :(p._class!=="unknown"||showUnknown);
+
+    const text=normalizeText([
       getProperty(f,["fname","name"]),
       getProperty(f,["fouse"]),
       getProperty(f,["fmuse"]),
@@ -1510,7 +1455,7 @@ function applyFilters(){
       getProperty(f,["compddress"])
     ].join(" "));
 
-    return areaMatch && classificationMatch && (!search || text.includes(search));
+    return areaMatch&&classificationMatch&&(!search||text.includes(search));
   });
 
   renderMap();
@@ -1518,79 +1463,85 @@ function applyFilters(){
   updateCharts();
 
   updateMapStatus(
-    "Showing " + filteredFacilities.length +
-    " facilities | " + filteredEAs.length + " EAs"
+    "Showing "+filteredFacilities.length+
+    " facilities | "+filteredEAs.length+" EAs"
   );
+
+  if(zoomSelected){
+    zoomToSelectedArea();
+  }
 }
 
-$("applyFilters").addEventListener("click",applyFilters);
+$("applyFilters").addEventListener("click",()=>applyFilters(true));
 
 $("clearFilters").addEventListener("click",()=>{
   $("lgaSelect").value="";
   updateDistrictOptions();
+
   $("districtSelect").value="";
   updateWardOptions();
+
   $("wardSelect").value="";
   $("facilitySearch").value="";
-  applyFilters();
+
+  applyFilters(true);
 });
 
-$("facilitySearch").addEventListener("keydown",e=>{
-  if(e.key==="Enter") applyFilters();
+$("facilitySearch").addEventListener("keydown",event=>{
+  if(event.key==="Enter")applyFilters(false);
 });
 
-/* ---------------- EA CHOROPLETH ---------------- */
+/* CHOROPLETH STYLING */
 
 function populationValue(ea){
-  const field = $("populationField").value;
-  const value = Number(ea.properties?.[field]);
-  return Number.isFinite(value) ? value : 0;
+  const field=$("populationField").value;
+  const value=Number(ea.properties?.[field]);
+  return Number.isFinite(value)?value:0;
 }
 
 function distanceColor(distance){
-  if(!Number.isFinite(distance)) return "#777777";
-  if(distance<=500) return "#238b57";
-  if(distance<=1000) return "#73a96d";
-  if(distance<=2000) return "#e1c45a";
-  if(distance<=3000) return "#dc8b46";
+  if(!Number.isFinite(distance))return "#777777";
+  if(distance<=500)return "#238b57";
+  if(distance<=1000)return "#73a96d";
+  if(distance<=2000)return "#e1c45a";
+  if(distance<=3000)return "#dc8b46";
   return "#c94e50";
 }
 
 function populationColor(value){
-  if(value>=1500) return "#b47b24";
-  if(value>=1000) return "#d4a747";
-  if(value>=500) return "#8da96d";
-  if(value>0) return "#4f9d76";
+  if(value>=1500)return "#b47b24";
+  if(value>=1000)return "#d4a747";
+  if(value>=500)return "#8da96d";
+  if(value>0)return "#4f9d76";
   return "#7b8980";
 }
 
 function getEAAccess(ea){
-  const code = eaKey(ea);
+  const code=eaKey(ea);
   return accessResults.find(r=>r.eaCode===code);
 }
 
 function eaStyle(feature){
-  const theme = $("eaTheme").value;
-
-  let fill = "#4f9d76";
+  const theme=$("eaTheme").value;
+  let fill="#4f9d76";
 
   if(theme==="population"){
-    fill = populationColor(populationValue(feature));
+    fill=populationColor(populationValue(feature));
   }
 
   if(theme==="access"){
-    const result = getEAAccess(feature);
-    fill = result ? distanceColor(result.distance) : "#777777";
+    const result=getEAAccess(feature);
+    fill=result?distanceColor(result.distance):"#777777";
   }
 
   if(theme==="facilities"){
-    const count = feature.properties?._facilityCount || 0;
-    fill = count>=5 ? "#d4a747" :
-           count>=2 ? "#8da96d" :
-           count>=1 ? "#4f9d76" : "#697c77";
+    const count=feature.properties?._facilityCount||0;
+    fill=count>=5?"#d4a747":
+         count>=2?"#8da96d":
+         count>=1?"#4f9d76":"#697c77";
   }
 
-  return {
+  return{
     color:"#e8dfc8",
     weight:.45,
     opacity:.8,
@@ -1599,16 +1550,32 @@ function eaStyle(feature){
   };
 }
 
-/* ---------------- MAP RENDERING ---------------- */
+/* MAP POPUPS AND MARKERS */
+
+function facilityPopup(feature){
+  const p=feature.properties||{};
+
+  return `
+    <div class="popup-title">${safeText(getProperty(feature,["fname","name","fouse"]))}</div>
+    <div class="popup-body">
+      <b>Type:</b> ${safeText(p._class)}<br>
+      <b>Locality:</b> ${safeText(getProperty(feature,["areaname","compddress"]))}<br>
+      <b>EA:</b> ${safeText(p._eaCode)}<br>
+      <b>LGA:</b> ${safeText(p._lga)}<br>
+      <b>District:</b> ${safeText(p._district)}<br>
+      <b>Source:</b> ${safeText(p._source)}
+    </div>
+  `;
+}
 
 function createFacilityMarker(feature){
-  const [lon,lat] = feature.geometry.coordinates;
-  const cls = feature.properties._class;
+  const [lon,lat]=feature.geometry.coordinates;
+  const cls=feature.properties._class;
 
-  const color = cls==="mosque" ? "#d4a747" :
-                cls==="other" ? "#9c6ac4" : "#6e8994";
+  const color=cls==="mosque"?"#d4a747":
+              cls==="other"?"#9c6ac4":"#6e8994";
 
-  const marker = L.circleMarker([lat,lon],{
+  const marker=L.circleMarker([lat,lon],{
     radius:6,
     color:"#fff6df",
     weight:1.2,
@@ -1617,8 +1584,9 @@ function createFacilityMarker(feature){
   });
 
   marker.on("click",()=>{
-    selectedFacility = feature;
-    selectedEA = null;
+    selectedFacility=feature;
+    selectedEA=null;
+
     showFacilityProfile(feature);
     highlightLayer.clearLayers();
 
@@ -1635,43 +1603,39 @@ function createFacilityMarker(feature){
   return marker;
 }
 
-function facilityPopup(feature){
-  const p = feature.properties || {};
-
+function eaPopup(ea){
   return `
-    <div class="popup-title">${safeText(getProperty(feature,["fname","name","fouse"]))}</div>
+    <div class="popup-title">Enumeration Area ${safeText(eaKey(ea))}</div>
     <div class="popup-body">
-      <b>Type:</b> ${safeText(p._class)}<br>
-      <b>Locality:</b> ${safeText(getProperty(feature,["areaname","compddress"]))}<br>
-      <b>EA:</b> ${safeText(p._eaCode)}<br>
-      <b>LGA:</b> ${safeText(p._lga)}<br>
-      <b>District:</b> ${safeText(p._district)}<br>
-      <b>Source:</b> ${safeText(p._source)}
+      <b>LGA:</b> ${safeText(getProperty(ea,["lganame"]))}<br>
+      <b>District:</b> ${safeText(getProperty(ea,["distname"]))}<br>
+      <b>Ward:</b> ${safeText(getProperty(ea,["wardname"]))}<br>
+      <b>Population:</b> ${numberFormat(populationValue(ea))}<br>
+      <b>Households:</b> ${numberFormat(getProperty(ea,["enum_hhs"]))}
     </div>
   `;
 }
 
+/* RENDER MAP */
+
 function renderMap(){
   facilityLayer.clearLayers();
-  unclusteredLayer.clearLayers();
   eaLayer.clearLayers();
   catchmentLayer.clearLayers();
 
-  const showFacilities = $("showFacilities").checked;
-  const showEAs = $("showEAs").checked;
-
-  if(showEAs){
-    eaLayer = L.geoJSON(
+  if($("showEAs").checked){
+    eaLayer=L.geoJSON(
       {type:"FeatureCollection",features:filteredEAs},
       {
         style:eaStyle,
         onEachFeature:(feature,layer)=>{
           layer.on("click",()=>{
-            selectedEA = feature;
-            selectedFacility = null;
-            showEAProfile(feature);
+            selectedEA=feature;
+            selectedFacility=null;
 
+            showEAProfile(feature);
             highlightLayer.clearLayers();
+
             layer.setStyle({
               color:"#fff",
               weight:3,
@@ -1687,11 +1651,13 @@ function renderMap(){
     map.removeLayer(eaLayer);
   }
 
-  if(showFacilities){
-    const markers = filteredFacilities.map(createFacilityMarker);
-
+  if($("showFacilities").checked){
+    const markers=filteredFacilities.map(createFacilityMarker);
     facilityLayer.addLayers(markers);
-    if(!map.hasLayer(facilityLayer)) facilityLayer.addTo(map);
+
+    if(!map.hasLayer(facilityLayer)){
+      facilityLayer.addTo(map);
+    }
   }else{
     map.removeLayer(facilityLayer);
   }
@@ -1699,53 +1665,30 @@ function renderMap(){
   if($("showCatchments").checked){
     renderCatchments();
   }
-
-  if($("showEAs").checked && !map.hasLayer(eaLayer)){
-    eaLayer.addTo(map);
-  }
 }
 
-function eaPopup(ea){
-  const p = ea.properties || {};
-  const population = populationValue(ea);
-
-  return `
-    <div class="popup-title">Enumeration Area ${safeText(eaKey(ea))}</div>
-    <div class="popup-body">
-      <b>LGA:</b> ${safeText(getProperty(ea,["lganame"]))}<br>
-      <b>District:</b> ${safeText(getProperty(ea,["distname"]))}<br>
-      <b>Ward:</b> ${safeText(getProperty(ea,["wardname"]))}<br>
-      <b>Population:</b> ${numberFormat(population)}<br>
-      <b>Households:</b> ${numberFormat(getProperty(ea,["enum_hhs"]))}
-    </div>
-  `;
-}
-
-/* ---------------- ACCESSIBILITY ANALYSIS ---------------- */
+/* ACCESSIBILITY ANALYSIS */
 
 function representativePoint(ea){
   try{
     return turf.pointOnFeature(ea);
   }catch(error){
-    try{
-      return turf.centroid(ea);
-    }catch(e){
-      return null;
-    }
+    try{return turf.centroid(ea)}
+    catch(e){return null}
   }
 }
 
 function haversineMetres(a,b){
-  const R = 6371000;
-  const rad = Math.PI/180;
+  const R=6371000;
+  const rad=Math.PI/180;
 
-  const lat1 = a[1]*rad;
-  const lat2 = b[1]*rad;
-  const dLat = (b[1]-a[1])*rad;
-  const dLon = (b[0]-a[0])*rad;
+  const lat1=a[1]*rad;
+  const lat2=b[1]*rad;
+  const dLat=(b[1]-a[1])*rad;
+  const dLon=(b[0]-a[0])*rad;
 
-  const x =
-    Math.sin(dLat/2)**2 +
+  const x=
+    Math.sin(dLat/2)**2+
     Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
 
   return 2*R*Math.asin(Math.sqrt(x));
@@ -1757,89 +1700,78 @@ function runAccessAnalysis(){
     return;
   }
 
-  const facilities = allFacilities.filter(f=>
-    f.properties._class==="mosque"
-  );
+  const facilities=allFacilities.filter(f=>f.properties._class==="mosque");
 
   if(!facilities.length){
     updateStatus("No classified mosque-related facilities found.","warn");
     return;
   }
 
-  $("analyticsStatus").textContent =
+  $("analyticsStatus").textContent=
     "Calculating nearest mapped facility for each EA...";
 
-  accessResults = [];
+  accessResults=[];
 
-  const facilityCoordinates = facilities.map(f=>({
+  const facilityCoordinates=facilities.map(f=>({
     coords:f.geometry.coordinates,
-    name:getProperty(f,["fname","name","fouse"]),
-    properties:f.properties
+    name:getProperty(f,["fname","name","fouse"])
   }));
 
-  const field = $("populationField").value;
+  const field=$("populationField").value;
 
   for(const ea of allEAs){
-    const point = representativePoint(ea);
-    if(!point) continue;
+    const point=representativePoint(ea);
+    if(!point)continue;
 
-    const coords = point.geometry.coordinates;
-
-    let nearest = null;
-    let minDistance = Infinity;
+    const coords=point.geometry.coordinates;
+    let nearest=null;
+    let minDistance=Infinity;
 
     for(const facility of facilityCoordinates){
-      const distance = haversineMetres(coords,facility.coords);
+      const distance=haversineMetres(coords,facility.coords);
 
-      if(distance < minDistance){
-        minDistance = distance;
-        nearest = facility;
+      if(distance<minDistance){
+        minDistance=distance;
+        nearest=facility;
       }
     }
 
-    const population = Number(ea.properties?.[field]) || 0;
-
-    const result = {
+    accessResults.push({
       eaCode:eaKey(ea),
       lga:getProperty(ea,["lganame"]),
       district:getProperty(ea,["distname"]),
       ward:getProperty(ea,["wardname"]),
-      population,
+      population:Number(ea.properties?.[field])||0,
       distance:minDistance,
-      nearestFacility:nearest?.name || "Not available",
-      nearestCoordinates:nearest?.coords || null
-    };
-
-    accessResults.push(result);
+      nearestFacility:nearest?.name||"Not available",
+      nearestCoordinates:nearest?.coords||null
+    });
   }
 
-  // Store facility counts in each EA using spatial assignment.
-  for(const ea of allEAs){
-    ea.properties._facilityCount = 0;
-  }
+  allEAs.forEach(e=>e.properties._facilityCount=0);
 
   for(const facility of facilities){
-    const code = facility.properties._eaCode;
-    const ea = allEAs.find(e=>eaKey(e)===code);
-    if(ea) ea.properties._facilityCount++;
+    const code=facility.properties._eaCode;
+    const ea=allEAs.find(e=>eaKey(e)===code);
+    if(ea)ea.properties._facilityCount++;
   }
 
   updateCharts();
   updateKPIs();
   renderMap();
 
-  const threshold = Number($("accessDistance").value);
+  const threshold=Number($("accessDistance").value);
 
-  const populationCovered = accessResults
+  const populationCovered=accessResults
     .filter(r=>r.distance<=threshold)
     .reduce((sum,r)=>sum+r.population,0);
 
-  $("analyticsStatus").innerHTML =
-    "<strong>Analysis completed.</strong><br>" +
-    "EAs analysed: " + numberFormat(accessResults.length) + "<br>" +
-    "Distance threshold: " + numberFormat(threshold) + " m<br>" +
-    "EA population within threshold: " + numberFormat(populationCovered) +
-    "<br>Population measure: " + safeText(field) +
+  $("analyticsStatus").innerHTML=
+    "<strong>Analysis completed.</strong><br>"+
+    "EAs analysed: "+numberFormat(accessResults.length)+"<br>"+
+    "Distance threshold: "+numberFormat(threshold)+" m<br>"+
+    "EA population within threshold: "+numberFormat(populationCovered)+
+    "<br>Population measure: "+safeText(field)+
     "<br><br>Results are straight-line EA estimates, not attendance or walking-network service coverage.";
 
   updateMapStatus("EA accessibility analysis complete");
@@ -1847,22 +1779,21 @@ function runAccessAnalysis(){
 
 $("runAnalysis").addEventListener("click",runAccessAnalysis);
 
-/* ---------------- ACCESSIBILITY CATCHMENTS ---------------- */
+/* CATCHMENT CIRCLES */
 
 function renderCatchments(){
   catchmentLayer.clearLayers();
 
-  const threshold = Number($("accessDistance").value);
+  const threshold=Number($("accessDistance").value);
 
-  const facilities = filteredFacilities.filter(f=>
+  const facilities=filteredFacilities.filter(f=>
     f.properties._class==="mosque"
   );
 
-  // Limit the number of circles to preserve map responsiveness.
-  const maximum = 500;
+  const maximum=500;
 
   facilities.slice(0,maximum).forEach(f=>{
-    const [lon,lat] = f.geometry.coordinates;
+    const [lon,lat]=f.geometry.coordinates;
 
     L.circle([lat,lon],{
       radius:threshold,
@@ -1875,7 +1806,7 @@ function renderCatchments(){
 
   if(facilities.length>maximum){
     updateMapStatus(
-      "Showing " + maximum + " of " + facilities.length +
+      "Showing "+maximum+" of "+facilities.length+
       " facility catchments for performance"
     );
   }
@@ -1883,13 +1814,13 @@ function renderCatchments(){
   catchmentLayer.addTo(map);
 }
 
-/* ---------------- FEATURE PROFILES ---------------- */
+/* SELECTED FEATURE PROFILES */
 
 function showFacilityProfile(feature){
-  const p = feature.properties || {};
-  const coords = feature.geometry.coordinates;
+  const p=feature.properties||{};
+  const coords=feature.geometry.coordinates;
 
-  $("featureProfile").innerHTML = `
+  $("featureProfile").innerHTML=`
     <strong>Facility:</strong> ${safeText(getProperty(feature,["fname","name","fouse"]))}<br>
     <strong>Classification:</strong> ${safeText(p._class)}<br>
     <strong>Facility use:</strong> ${safeText(getProperty(feature,["fouse"]))}<br>
@@ -1907,62 +1838,62 @@ function showFacilityProfile(feature){
 }
 
 function showEAProfile(ea){
-  const p = ea.properties || {};
-  const result = getEAAccess(ea);
+  const p=ea.properties||{};
+  const result=getEAAccess(ea);
 
-  $("featureProfile").innerHTML = `
+  $("featureProfile").innerHTML=`
     <strong>EA code:</strong> ${safeText(eaKey(ea))}<br>
     <strong>LGA:</strong> ${safeText(getProperty(ea,["lganame"]))}<br>
     <strong>District:</strong> ${safeText(getProperty(ea,["distname"]))}<br>
     <strong>Ward:</strong> ${safeText(getProperty(ea,["wardname"]))}<br>
     <strong>Population:</strong> ${numberFormat(populationValue(ea))}<br>
     <strong>Households:</strong> ${numberFormat(getProperty(ea,["enum_hhs"]))}<br>
-    <strong>Mapped facilities:</strong> ${numberFormat(p._facilityCount || 0)}<br>
+    <strong>Mapped facilities:</strong> ${numberFormat(p._facilityCount||0)}<br>
     <strong>Nearest mosque:</strong> ${safeText(result?.nearestFacility)}<br>
-    <strong>Distance:</strong> ${result ? numberFormat(result.distance)+" metres" : "Run analysis first"}
+    <strong>Distance:</strong> ${result?numberFormat(result.distance)+" metres":"Run analysis first"}
   `;
 }
 
-/* ---------------- KPI CALCULATIONS ---------------- */
+/* KPI CALCULATIONS */
 
 function updateKPIs(){
-  const classified = allFacilities.filter(f=>f.properties._class==="mosque");
-  const unknown = allFacilities.filter(f=>f.properties._class==="unknown");
-  const assigned = classified.filter(f=>f.properties._eaCode);
+  const classified=allFacilities.filter(f=>f.properties._class==="mosque");
+  const unknown=allFacilities.filter(f=>f.properties._class==="unknown");
+  const assigned=classified.filter(f=>f.properties._eaCode);
 
-  const field = $("populationField").value;
+  const field=$("populationField").value;
 
-  const population = filteredEAs.reduce((sum,e)=>{
-    return sum + (Number(e.properties?.[field]) || 0);
+  const population=filteredEAs.reduce((sum,e)=>{
+    return sum+(Number(e.properties?.[field])||0);
   },0);
 
-  $("kpiRecords").textContent = numberFormat(allFacilities.length);
-  $("kpiMosques").textContent = numberFormat(classified.length);
-  $("kpiEAs").textContent = numberFormat(filteredEAs.length);
-  $("kpiPopulation").textContent = numberFormat(population);
-  $("kpiUnclassified").textContent = numberFormat(unknown.length);
-  $("kpiAssigned").textContent = numberFormat(assigned.length);
+  $("kpiRecords").textContent=numberFormat(allFacilities.length);
+  $("kpiMosques").textContent=numberFormat(classified.length);
+  $("kpiEAs").textContent=numberFormat(filteredEAs.length);
+  $("kpiPopulation").textContent=numberFormat(population);
+  $("kpiUnclassified").textContent=numberFormat(unknown.length);
+  $("kpiAssigned").textContent=numberFormat(assigned.length);
 }
 
-/* ---------------- CHARTS ---------------- */
+/* CHARTS */
 
 function destroyChart(chart){
-  if(chart) chart.destroy();
+  if(chart)chart.destroy();
 }
 
 function updateCharts(){
-  const lgaCounts = {};
+  const lgaCounts={};
 
   for(const f of filteredFacilities){
-    if(f.properties._class!=="mosque") continue;
+    if(f.properties._class!=="mosque")continue;
 
-    const lga = f.properties._lga || "Not assigned";
-    lgaCounts[lga] = (lgaCounts[lga] || 0) + 1;
+    const lga=f.properties._lga||"Not assigned";
+    lgaCounts[lga]=(lgaCounts[lga]||0)+1;
   }
 
   destroyChart(lgaChart);
 
-  lgaChart = new Chart($("lgaChart"),{
+  lgaChart=new Chart($("lgaChart"),{
     type:"bar",
     data:{
       labels:Object.keys(lgaCounts),
@@ -1978,9 +1909,7 @@ function updateCharts(){
       maintainAspectRatio:false,
       responsive:true,
       indexAxis:"y",
-      plugins:{
-        legend:{display:false}
-      },
+      plugins:{legend:{display:false}},
       scales:{
         x:{
           beginAtZero:true,
@@ -1995,15 +1924,15 @@ function updateCharts(){
     }
   });
 
-  const thresholds = [500,1000,2000,3000,5000];
+  const thresholds=[500,1000,2000,3000,5000];
 
-  const counts = thresholds.map(distance=>
+  const counts=thresholds.map(distance=>
     accessResults.filter(r=>r.distance<=distance).length
   );
 
   destroyChart(accessChart);
 
-  accessChart = new Chart($("accessChart"),{
+  accessChart=new Chart($("accessChart"),{
     type:"bar",
     data:{
       labels:thresholds.map(x=>x>=1000?(x/1000)+" km":x+" m"),
@@ -2018,9 +1947,7 @@ function updateCharts(){
     options:{
       maintainAspectRatio:false,
       responsive:true,
-      plugins:{
-        legend:{display:false}
-      },
+      plugins:{legend:{display:false}},
       scales:{
         x:{
           ticks:{color:"#dce5dc",font:{size:9}},
@@ -2036,21 +1963,19 @@ function updateCharts(){
   });
 }
 
-/* ---------------- BASEMAP CONTROL ---------------- */
+/* BASEMAP SWITCHING */
 
 $("basemapSelect").addEventListener("change",()=>{
-  const key = $("basemapSelect").value;
+  const key=$("basemapSelect").value;
 
-  if(currentBaseLayer){
-    map.removeLayer(currentBaseLayer);
-  }
+  if(currentBaseLayer)map.removeLayer(currentBaseLayer);
 
-  currentBaseLayer = baseLayers[key] || baseLayers.osm;
+  currentBaseLayer=baseLayers[key]||baseLayers.osm;
   currentBaseLayer.addTo(map);
   currentBaseLayer.bringToBack();
 });
 
-/* ---------------- LAYER CONTROLS ---------------- */
+/* LAYER CONTROLS */
 
 [
   "showEAs",
@@ -2063,57 +1988,55 @@ $("basemapSelect").addEventListener("change",()=>{
   "populationField"
 ].forEach(id=>{
   $(id).addEventListener("change",()=>{
-    if(id==="populationField") updateKPIs();
-    if(id==="eaTheme" || id==="populationField"){
-      if(accessResults.length) updateCharts();
-    }
-    applyFilters();
+    if(id==="populationField")updateKPIs();
+    applyFilters(false);
   });
 });
 
-$("refreshMap").addEventListener("click",applyFilters);
+/* MAP BUTTONS */
+
+$("refreshMap").addEventListener("click",()=>applyFilters(false));
 
 $("resetMap").addEventListener("click",()=>{
   map.setView(GAMBIA_CENTER,8);
   highlightLayer.clearLayers();
+  $("selectionStatus").textContent="Map view reset to The Gambia.";
 });
 
 $("fitAll").addEventListener("click",()=>{
-  const bounds = [];
-
-  filteredFacilities.forEach(f=>{
-    const c = f.geometry.coordinates;
-    bounds.push([c[1],c[0]]);
-  });
-
-  if(filteredEAs.length){
-    const eaBounds = L.geoJSON({
+  if(allEAs.length){
+    const bounds=L.geoJSON({
       type:"FeatureCollection",
-      features:filteredEAs
+      features:allEAs
     }).getBounds();
 
-    if(eaBounds.isValid()){
-      map.fitBounds(eaBounds,{padding:[20,20]});
+    if(bounds.isValid()){
+      map.fitBounds(bounds,{padding:[25,25],maxZoom:9});
       return;
     }
   }
 
-  if(bounds.length){
-    map.fitBounds(bounds,{padding:[30,30]});
+  const points=allFacilities.map(f=>{
+    const c=f.geometry.coordinates;
+    return [c[1],c[0]];
+  });
+
+  if(points.length){
+    map.fitBounds(points,{padding:[30,30]});
   }else{
     map.setView(GAMBIA_CENTER,8);
   }
 });
 
-/* ---------------- CSV EXPORT ---------------- */
+/* CSV EXPORT */
 
 function downloadBlob(content,filename,type){
-  const blob = new Blob([content],{type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
 
-  a.href = url;
-  a.download = filename;
+  a.href=url;
+  a.download=filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -2122,8 +2045,7 @@ function downloadBlob(content,filename,type){
 }
 
 function csvEscape(value){
-  const text = String(value ?? "");
-  return '"' + text.replace(/"/g,'""') + '"';
+  return '"'+String(value??"").replace(/"/g,'""')+'"';
 }
 
 function exportCSV(rows,filename){
@@ -2132,9 +2054,9 @@ function exportCSV(rows,filename){
     return;
   }
 
-  const headers = [...new Set(rows.flatMap(row=>Object.keys(row)))];
+  const headers=[...new Set(rows.flatMap(row=>Object.keys(row)))];
 
-  const csv = [
+  const csv=[
     headers.map(csvEscape).join(","),
     ...rows.map(row=>headers.map(h=>csvEscape(row[h])).join(","))
   ].join("\n");
@@ -2143,11 +2065,11 @@ function exportCSV(rows,filename){
 }
 
 $("exportFacilities").addEventListener("click",()=>{
-  const rows = filteredFacilities.map(f=>{
-    const p = f.properties || {};
-    const c = f.geometry.coordinates;
+  const rows=filteredFacilities.map(f=>{
+    const p=f.properties||{};
+    const c=f.geometry.coordinates;
 
-    return {
+    return{
       facility:getProperty(f,["fname","name","fouse"]),
       classification:p._class,
       facility_use:getProperty(f,["fouse"]),
@@ -2167,7 +2089,7 @@ $("exportFacilities").addEventListener("click",()=>{
 });
 
 $("exportAccess").addEventListener("click",()=>{
-  const rows = accessResults.map(r=>({
+  const rows=accessResults.map(r=>({
     EA:r.eaCode,
     LGA:r.lga,
     district:r.district,
@@ -2182,7 +2104,7 @@ $("exportAccess").addEventListener("click",()=>{
 });
 
 $("exportGeoJSON").addEventListener("click",()=>{
-  const collection = {
+  const collection={
     type:"FeatureCollection",
     features:filteredFacilities
   };
@@ -2194,7 +2116,7 @@ $("exportGeoJSON").addEventListener("click",()=>{
   );
 });
 
-/* ---------------- INITIALISE ---------------- */
+/* START APPLICATION */
 
 async function initialise(){
   updateStatus("Connecting to GitHub raw datasets...","warn");
@@ -2202,14 +2124,13 @@ async function initialise(){
   await loadOnlineData();
 
   if(allFacilities.length){
-    $("analyticsStatus").textContent =
+    $("analyticsStatus").textContent=
       "Online and uploaded source management is ready. Run the EA accessibility analysis to populate distance statistics.";
   }else{
-    $("analyticsStatus").textContent =
+    $("analyticsStatus").textContent=
       "No online records loaded. Upload local GeoJSON files using the controls panel.";
   }
 
-  // Make sure Leaflet calculates the correct map dimensions.
   setTimeout(()=>map.invalidateSize(true),300);
 }
 
